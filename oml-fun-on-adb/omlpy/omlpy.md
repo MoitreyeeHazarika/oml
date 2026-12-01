@@ -272,10 +272,7 @@ Use the `oml.dt` class to build a Decision Tree model. You can build a model wit
 
     ```
 
-    The `oml.dt` class uses the Decision Tree algorithm for classification and a model object `dt_mod` is created with the default parameter settings.  The **fit** function builds the Decision Tree model according to the training data and parameter settings.
-
-
-
+The `oml.dt` class uses the Decision Tree algorithm for classification and a model object `dt_mod` is created with the default parameter settings.  The **fit** function builds the Decision Tree model according to the training data and parameter settings.
 
     Model Name: DT_CLAS_MODEL
     Model Owner: OMLUSER
@@ -286,7 +283,7 @@ Use the `oml.dt` class to build a Decision Tree model. You can build a model wit
     Target: AFFINITY_CARD
 
     Settings:
-    setting name            setting value
+        setting name            setting value
     0                      ALGO_NAME       ALGO_DECISION_TREE
     1              CLAS_MAX_SUP_BINS                       32
     2          CLAS_WEIGHTS_BALANCED                      OFF
