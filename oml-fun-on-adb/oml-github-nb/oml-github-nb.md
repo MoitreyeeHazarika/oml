@@ -87,9 +87,9 @@ To generate the Personal access token:
 
     ![Generate New Token option](images/define-pat.png)
 
-	* **Note:** Enter any note about the token.
-   	* **Expiration Date:** Click the down arrow and select an option about the validity of this token.
-   	* **Scope:** In this entire section, select repo.
+    * **Note:** Enter any note about the token.
+    * **Expiration Date:** Click the down arrow and select an option about the validity of this token.
+    * **Scope:** In this entire section, select repo.
 
 6. Scroll down the page and click **Generate token**. The token is generated. 
 
@@ -97,7 +97,7 @@ To generate the Personal access token:
 
 7. Click the copy icon to copy the token and use it when creating the GitHub credentials in Oracle Machine Learning UI. 
 
-	![Copy Token](images/copy-token.png)
+    ![Copy Token](images/copy-token.png)
 
 
 ## Task 3: Clone and Import a GitHub Notebook

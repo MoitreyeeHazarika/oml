@@ -39,9 +39,9 @@ With OML4Py, you can create Python proxy objects that can be used to access, ana
 This step illustrates how you can access the OML4Py Classification DT notebook available on the Notebook page which was created in Lab 1. The OML4Py Classification DT notebook was created based on the example template of the OML4Py Classification Decision Tree.
 
 1. Click the Cloud menu icon ![Cloud menu icon](images/cloud-menu-icon.png) on the top left corner of the page to open the left navigation menu. Click **Notebooks** to proceed to the Notebook page.
-    	![Left pane navigation to Notebooks through Cloud menu icon.](images/notebooks-ea-leftnav.png)
-    	Alternatively, you can click **Notebooks** on the home page to go directly to the Notebooks page.
-    	![Homepage Notebooks.](images/homepage-notebooks.png)
+    ![Left pane navigation to Notebooks through Cloud menu icon.](images/notebooks-ea-leftnav.png)
+    Alternatively, you can click **Notebooks** on the home page to go directly to the Notebooks page.
+    ![Homepage Notebooks.](images/homepage-notebooks.png)
 
 2. The Notebook page opens with the list of notebooks available. Click the OML4Py Classification DT notebook to open it.
 
@@ -99,9 +99,9 @@ This step illustrates how you can access the OML4Py Classification DT notebook a
 	</copy>
 	```
 
-  	You use the zeppelin-context z.show method to display Python objects and proxy object content. Here, you display the first few rows of IRIS_TMP using z.show.
+    You use the zeppelin-context z.show method to display Python objects and proxy object content. Here, you display the first few rows of IRIS_TMP using z.show.
 
-	![Top rows of IRIS_TMP.](images/rows-iris-temp.png)
+    ![Top rows of IRIS_TMP.](images/rows-iris-temp.png)
 
 ## Task 2: Create a Persistent Database Table
 
@@ -123,8 +123,8 @@ This step illustrates how you can access the OML4Py Classification DT notebook a
 	</copy>
 	```
 
-	The output is as follows:
-	![Columns,Shape and Top rows of IRIS.](images/description-iris.png)
+    The output is as follows:
+    ![Columns,Shape and Top rows of IRIS.](images/description-iris.png)
 
 ## Task 3: Create a Proxy Object for a Database Table
 
@@ -140,7 +140,7 @@ This step illustrates how you can access the OML4Py Classification DT notebook a
 	```
 	In this step, you are viewing a few rows from the SUPPLEMENTARY_DEMOGRAPHICS table using the overloaded `head()` function.
 
-	![Top rows of DEMO.](images/rows-demo.png)
+    ![Top rows of DEMO.](images/rows-demo.png)
 
 ## Task 4: Explore the Data
 
@@ -195,7 +195,7 @@ In this example, use `shape`, `describe` and `crosstab` functions to explore and
 	</copy>
 	```
 
-	![Crosstab of attributes HOUSEHOLD_SIZE and AFFINITY_CARD.](images/crosstab-householdsize-affinitycard.png)
+    ![Crosstab of attributes HOUSEHOLD_SIZE and AFFINITY_CARD.](images/crosstab-householdsize-affinitycard.png)
 
 ## Task 5: Prepare the Data
 
@@ -227,14 +227,14 @@ In this step, you will create a new `oml.DataFrame` called `DEMO_DF` by selectin
 
 3. In this example, you are randomly splitting the `DEMO_DF` data with 60 percent of the records for the TRAIN data set and 40 percent for the TEST data set. The split method splits the data referenced by the `oml.DataFrame` proxy object `DEMO_DF` into two new `oml.DataFrame` proxy objects, TRAIN, and TEST.  
 
-	>**NOTE:** 
-	The target variable (y) can be an OML object or a string.
-	- If target variable (y) is a single-column OML object, the target values specified by y must be compatible with the input data (x), meaning they should have the same structure (e.g., the same number of rows).
-	- If target variable (y) is a string, it represents the name of the column in x that contains the target values (labels) for the model. In this case, x is expected to include a column with the name specified by y, which will be used as the target for training or prediction.
+    >**NOTE:** 
+    The target variable (y) can be an OML object or a string.
+    - If target variable (y) is a single-column OML object, the target values specified by y must be compatible with the input data (x), meaning they should have the same structure (e.g., the same number of rows).
+    - If target variable (y) is a string, it represents the name of the column in x that contains the target values (labels) for the model. In this case, x is expected to include a column with the name specified by y, which will be used as the target for training or prediction.
 
-	To learn more, see [Define the Target Variable](https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/machine-learning/oml4py/2-23ai&id=MLPUG-GUID-00EC5BC0-4D23-4410-88AE-1E1C5B2CB16D).
+    To learn more, see [Define the Target Variable](https://docs.oracle.com/pls/topic/lookup?ctx=en/database/oracle/machine-learning/oml4py/2-23ai&id=MLPUG-GUID-00EC5BC0-4D23-4410-88AE-1E1C5B2CB16D).
 
-   In this case the column `AFFINITY_CARD`, which indicates whether a person has accepted the offer (=1) or not (=0) in past marketing campaigns, is what we are trying to predict with the model for future campaigns, and it is used to further split the data.
+    In this case the column `AFFINITY_CARD`, which indicates whether a person has accepted the offer (=1) or not (=0) in past marketing campaigns, is what we are trying to predict with the model for future campaigns, and it is used to further split the data.
 
 	```
 	<copy>
@@ -248,7 +248,7 @@ In this step, you will create a new `oml.DataFrame` called `DEMO_DF` by selectin
 	</copy>
 	```
 
-	Since we’ll be using automatic data preparation provided by the in-database algorithms, no further data preparation is required.
+    Since we’ll be using automatic data preparation provided by the in-database algorithms, no further data preparation is required.
 
 ## Task 6: Build Your Model
 
@@ -277,92 +277,91 @@ Use the `oml.dt` class to build a Decision Tree model. You can build a model wit
 
 
 
-    	Model Name: DT_CLAS_MODEL
-		Model Owner: OMLUSER
+    Model Name: DT_CLAS_MODEL
+    Model Owner: OMLUSER
 
-		Algorithm Name: Decision Tree
+    Algorithm Name: Decision Tree
 
-		Mining Function: CLASSIFICATION
-		Target: AFFINITY_CARD
+    Mining Function: CLASSIFICATION
+    Target: AFFINITY_CARD
 
-		Settings:
-					setting name            setting value
-		0                      ALGO_NAME       ALGO_DECISION_TREE
-		1              CLAS_MAX_SUP_BINS                       32
-		2          CLAS_WEIGHTS_BALANCED                      OFF
-		3                   ODMS_DETAILS              ODMS_ENABLE
-		4   ODMS_MISSING_VALUE_TREATMENT  ODMS_MISSING_VALUE_AUTO
-		5                  ODMS_SAMPLING    ODMS_SAMPLING_DISABLE
-		6                      PREP_AUTO                       ON
-		7           TREE_IMPURITY_METRIC       TREE_IMPURITY_GINI
-		8            TREE_TERM_MAX_DEPTH                        7
-		9          TREE_TERM_MINPCT_NODE                      .05
-		10        TREE_TERM_MINPCT_SPLIT                       .1
-		11         TREE_TERM_MINREC_NODE                       10
-		12        TREE_TERM_MINREC_SPLIT                       20
+    Settings:
+    setting name            setting value
+    0                      ALGO_NAME       ALGO_DECISION_TREE
+    1              CLAS_MAX_SUP_BINS                       32
+    2          CLAS_WEIGHTS_BALANCED                      OFF
+    3                   ODMS_DETAILS              ODMS_ENABLE
+    4   ODMS_MISSING_VALUE_TREATMENT  ODMS_MISSING_VALUE_AUTO
+    5                  ODMS_SAMPLING    ODMS_SAMPLING_DISABLE
+    6                      PREP_AUTO                       ON
+    7           TREE_IMPURITY_METRIC       TREE_IMPURITY_GINI
+    8            TREE_TERM_MAX_DEPTH                        7
+    9          TREE_TERM_MINPCT_NODE                      .05
+    10        TREE_TERM_MINPCT_SPLIT                       .1
+    11         TREE_TERM_MINREC_NODE                       10
+    12        TREE_TERM_MINREC_SPLIT                       20
 
-		Global Statistics:
-		attribute name  attribute value
-		0       NUM_ROWS             2725
+    Global Statistics:
+    attribute name  attribute value
+    0       NUM_ROWS             2725
 
-		Attributes:
-		EDUCATION
-		HOME_THEATER_PACKAGE
-		HOUSEHOLD_SIZE
-		OCCUPATION
-		YRS_RESIDENCE
-		Y_BOX_GAMES
+    Attributes:
+    EDUCATION
+    HOME_THEATER_PACKAGE
+    HOUSEHOLD_SIZE
+    OCCUPATION
+    YRS_RESIDENCE
+    Y_BOX_GAMES
 
-		Partition: NO
+    Partition: NO
 
-		Distributions:
-		NODE_ID  TARGET_VALUE  TARGET_COUNT
-			0         0             0          2088
-			1         0             1           637
-			2         1             0           676
-			3         1             1           549
-			4         2             0           108
-			5         2             1           252
-			6         3             0           568
-			7         3             1           297
-			8         4             0          1412
-			9         4             1            88
-			10        5             0            50
-			11        5             1            23
-			12        6             0          1362
-			13        6             1            65
-			14        7             0            89
-			15        7             1           244
-			16        8             0            19
-			17        8             1             8
-			18        9             0           188
-			19        9             1            38
-			20       10             0           380
-			21       10             1           259
-			22       11             0            20
-			23       12             0            30
-			24       12             1            23
-			25       13             0           826
-			26       13             1             6
-			27       14             0           536
-			28       14             1            59Nodes:
-		parent  node.id  row.count  prediction                                              split                                          surrogate                                        full.splits
-			0      0.0        1       1225           0                   (HOUSEHOLD_SIZE IN ("3" "4-5"))                          YRS_RESIDENCE >(3.5E+000))                    (HOUSEHOLD_SIZE IN ("3" "4-5"))
-			1      0.0        4       1500           0          (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+"))                         YRS_RESIDENCE <=(3.5E+000))           (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+"))
-			2      1.0        2        360           1       (OCCUPATION IN ("Armed-F" "Exec." "Prof."))   (EDUCATION IN( ("Bach." "Masters" "PhD" "Profs...  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
-			3      1.0        3        865           0  (OCCUPATION IN ("?" "Cleric." "Crafts" "Farmin...  (EDUCATION IN( ("10th" "11th" "12th" "1st-4th"...  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
-			4      2.0        7        333           1                         (Y_BOX_GAMES <=(5.0E-001))                         YRS_RESIDENCE >(2.5E+000))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
-			5      2.0        8         27           0                          (Y_BOX_GAMES >(5.0E-001))                        YRS_RESIDENCE <=(2.5E+000))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
-			6      3.0        9        226           0                       (YRS_RESIDENCE <=(3.5E+000))                 HOME_THEATER_PACKAGE <=(5.0E-001))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
-			7      3.0       10        639           0                        (YRS_RESIDENCE >(3.5E+000))                  HOME_THEATER_PACKAGE >(5.0E-001))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
-			8      4.0        5         73           0         (EDUCATION IN ("Masters" "PhD" "Profsc"))                                                None  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
-			9      4.0        6       1427           0  (EDUCATION IN ("10th" "11th" "12th" "1st-4th" ...                                               None  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
-			10     5.0       11         20           0                (HOME_THEATER_PACKAGE <=(5.0E-001))                           Y_BOX_GAMES >(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
-			11     5.0       12         53           0                 (HOME_THEATER_PACKAGE >(5.0E-001))                          Y_BOX_GAMES <=(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
-			12     6.0       13        832           0                       (YRS_RESIDENCE <=(3.5E+000))                 HOME_THEATER_PACKAGE <=(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
-			13     6.0       14        595           0                        (YRS_RESIDENCE >(3.5E+000))                  HOME_THEATER_PACKAGE >(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
-			14     NaN        0       2725           0                                               None                                               None                                                  (
-
+    Distributions:
+    NODE_ID  TARGET_VALUE  TARGET_COUNT
+    0         0             0          2088
+    1         0             1           637
+    2         1             0           676
+    3         1             1           549
+    4         2             0           108
+    5         2             1           252
+    6         3             0           568
+    7         3             1           297
+    8         4             0          1412
+    9         4             1            88
+    10        5             0            50
+    11        5             1            23
+    12        6             0          1362
+    13        6             1            65
+    14        7             0            89
+    15        7             1           244
+    16        8             0            19
+    17        8             1             8
+    18        9             0           188
+    19        9             1            38
+    20       10             0           380
+    21       10             1           259
+    22       11             0            20
+    23       12             0            30
+    24       12             1            23
+    25       13             0           826
+    26       13             1             6
+    27       14             0           536
+    28       14             1            59Nodes:
+    parent  node.id  row.count  prediction                                              split                                          surrogate                                        full.splits
+    0      0.0        1       1225           0                   (HOUSEHOLD_SIZE IN ("3" "4-5"))                          YRS_RESIDENCE >(3.5E+000))                    (HOUSEHOLD_SIZE IN ("3" "4-5"))
+    1      0.0        4       1500           0          (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+"))                         YRS_RESIDENCE <=(3.5E+000))           (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+"))
+    2      1.0        2        360           1       (OCCUPATION IN ("Armed-F" "Exec." "Prof."))   (EDUCATION IN( ("Bach." "Masters" "PhD" "Profs...  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
+    3      1.0        3        865           0  (OCCUPATION IN ("?" "Cleric." "Crafts" "Farmin...  (EDUCATION IN( ("10th" "11th" "12th" "1st-4th"...  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
+    4      2.0        7        333           1                         (Y_BOX_GAMES <=(5.0E-001))                         YRS_RESIDENCE >(2.5E+000))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
+    5      2.0        8         27           0                          (Y_BOX_GAMES >(5.0E-001))                        YRS_RESIDENCE <=(2.5E+000))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
+    6      3.0        9        226           0                       (YRS_RESIDENCE <=(3.5E+000))                 HOME_THEATER_PACKAGE <=(5.0E-001))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
+    7      3.0       10        639           0                        (YRS_RESIDENCE >(3.5E+000))                  HOME_THEATER_PACKAGE >(5.0E-001))  (HOUSEHOLD_SIZE IN ("3" "4-5")) AND (OCCUPATIO...
+    8      4.0        5         73           0         (EDUCATION IN ("Masters" "PhD" "Profsc"))                                                None  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
+    9      4.0        6       1427           0  (EDUCATION IN ("10th" "11th" "12th" "1st-4th" ...                                               None  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
+    10     5.0       11         20           0                (HOME_THEATER_PACKAGE <=(5.0E-001))                           Y_BOX_GAMES >(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
+    11     5.0       12         53           0                 (HOME_THEATER_PACKAGE >(5.0E-001))                          Y_BOX_GAMES <=(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
+    12     6.0       13        832           0                       (YRS_RESIDENCE <=(3.5E+000))                 HOME_THEATER_PACKAGE <=(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
+    13     6.0       14        595           0                        (YRS_RESIDENCE >(3.5E+000))                  HOME_THEATER_PACKAGE >(5.0E-001))  (HOUSEHOLD_SIZE IN ("1" "2" "6-8" "9+")) AND (...
+    14     NaN        0       2725           0                                               None                                               None                                                  (
 
 
 2. To specify model settings and build a Decision Tree model, run the following script :
@@ -390,14 +389,14 @@ Use the `oml.dt` class to build a Decision Tree model. You can build a model wit
 	</copy>
 	```
 
-	The following is the list of model settings that are applied in the example:
-* `TREE_IMPURITY_METRIC`: Specifies tree impurity metric for a Decision Tree model. Tree algorithms seek the best column/attribute and values for splitting data at each node. The best splitter and split value are those that result in the largest increase in target value homogeneity (purity) for the entities in the node. Purity in the decision trees algorithm can use either gini (`TREE_IMPURITY_GINI`) or entropy (`TREE_IMPURITY_ENTROPY`) as the purity metric. By default, the algorithm uses `TREE_IMPURITY_GINI`.
-* `TREE_TERM_MAX_DEPTH`: Specifies the criteria for splits: maximum tree depth (the maximum number of nodes between the root and any leaf node, including the leaf node). The default is 7.
-* `TREE_TERM_MINPCT_NODE`: Specifies the minimum number of training rows in a node expressed as a percentage of the rows in the training data. The default value is 0.05, indicating 0.05%.
-* `TREE_TERM_MINPCT_SPLIT`: Specifies the minimum number of rows required to consider splitting a node expressed as a percentage of the training rows. The default value is 0.1, indicating 0.1%.
-`TREE_TERM_MINREC_NODE`: Specifies the minimum number of rows in a node. The default value is 10.
-* `TREE_TERM_MINREC_SPLIT`: Specifies the criteria for splits: minimum number of records in a parent node expressed as a value. No split is attempted if the number of records is below this value. The default value is 20.
-* `CLAS_MAX_SUP_BINS`: Specifies the maximum number of bins for each attribute. The default value is 32.
+    The following is the list of model settings that are applied in the example:
+    * `TREE_IMPURITY_METRIC`: Specifies tree impurity metric for a Decision Tree model. Tree algorithms seek the best column/attribute and values for splitting data at each node. The best splitter and split value are those that result in the largest increase in target value homogeneity (purity) for the entities in the node. Purity in the decision trees algorithm can use either gini (`TREE_IMPURITY_GINI`) or entropy (`TREE_IMPURITY_ENTROPY`) as the purity metric. By default, the algorithm uses `TREE_IMPURITY_GINI`.
+    * `TREE_TERM_MAX_DEPTH`: Specifies the criteria for splits: maximum tree depth (the maximum number of nodes between the root and any leaf node, including the leaf node). The default is 7.
+    * `TREE_TERM_MINPCT_NODE`: Specifies the minimum number of training rows in a node expressed as a percentage of the rows in the training data. The default value is 0.05, indicating 0.05%.
+    * `TREE_TERM_MINPCT_SPLIT`: Specifies the minimum number of rows required to consider splitting a node expressed as a percentage of the training rows. The default value is 0.1, indicating 0.1%.
+    `TREE_TERM_MINREC_NODE`: Specifies the minimum number of rows in a node. The default value is 10.
+    * `TREE_TERM_MINREC_SPLIT`: Specifies the criteria for splits: minimum number of records in a parent node expressed as a value. No split is attempted if the number of records is below this value. The default value is 20.
+    * `CLAS_MAX_SUP_BINS`: Specifies the maximum number of bins for each attribute. The default value is 32.
 
 ## Task 7: Evaluate Your Model
 
@@ -451,7 +450,7 @@ To evaluate your model you need to score the test data using the model and then 
     	from sklearn.metrics import roc_curve
 
     	conf_matrix = pred_data.crosstab(target,'PREDICTION',pivot=True)
-    
+
     	# Extract Statistics from the Confusion Matrix
     	cf_local = conf_matrix.pull()
     	TN = int(cf_local[cf_local[target]==0]['count_(0)'])
@@ -467,7 +466,7 @@ To evaluate your model you need to score the test data using the model and then 
     	NPV = TN/(FN+TN)
     	DetectionRate = TN/(FN+TN)
     	BalancedAccuracy = (TPR+TNR)/2
-    	
+
     	# Estimated AUC via Triangle (not very precise) could be
     	# AUC = (1/2)*FPR*TPR + (1/2)*(1-FPR)*(1-TPR) + (1-FPR)*TPR
     	# Compute real AUC using roc_curve by loading the
@@ -640,7 +639,7 @@ To evaluate your model you need to score the test data using the model and then 
 	The output is 0.824789
 	```
 
-	You obtain an accuracy of 0.824789 or approximately 82.5% of the result are correctly predicted.
+You obtain an accuracy of 0.824789 or approximately 82.5% of the result are correctly predicted.
 
 ## Task 8: Score Data for Deployment Using Your Model
 
@@ -670,9 +669,9 @@ Having built and evaluated the model, you will now filter scores computed above.
 	</copy>
 	```
 
-	The `topN_attrs` returns the top **N** most influential attributes of the predicted value. For each attribute, three columns are provided: the attribute name, specific value, and corresponding weight of that attribute are provided. The output is similar to the following:
+    The `topN_attrs` returns the top **N** most influential attributes of the predicted value. For each attribute, three columns are provided: the attribute name, specific value, and corresponding weight of that attribute are provided. The output is similar to the following:
 
-	![Prediction of model on the test data.](images/score-display-predict.png)
+    ![Prediction of model on the test data.](images/score-display-predict.png)
 
 ## Task 9: Use the SQL Interface to Score Data and Display Prediction Details
 
@@ -719,9 +718,9 @@ You can score data and make similar predictions using the SQL interface. The tes
 	</copy>
 	```
 
-	The output is similar to the following:
+    The output is similar to the following:
 
-	![Illustration of prediction of model on materialized test data and its greatest attribute influence on the prediction.](images/score-predict-sql-interface.png)
+    ![Illustration of prediction of model on materialized test data and its greatest attribute influence on the prediction.](images/score-predict-sql-interface.png)
 
 ## Task 10: Save and Load Python Objects in a Datastore Instance
 
@@ -762,8 +761,8 @@ You can save the python objects you create in one python session and load them i
    		```
 
    		The output is similar to the following:
-   		![List of all datastore available and their object_count, size, date and description.](images/datastore-list01.png)
-   		The output also includes the size in bytes consumed, the date, and the descriptive text provided by the user when loading the python objects into the datastore.
+    ![List of all datastore available and their object_count, size, date and description.](images/datastore-list01.png)
+    The output also includes the size in bytes consumed, the date, and the descriptive text provided by the user when loading the python objects into the datastore.
 
 3. In this step, you will use `oml.ds.load()` function for loading one or more python objects from the datastore to the global workspace or the user's workspace.
 	- Run the following script to load all the python objects of a datastore into global Workspace and sort them by their name.
@@ -778,7 +777,7 @@ You can save the python objects you create in one python session and load them i
 
 		The output is similar to the following:
 
-		![Sorted list of python proxy objects in a datastore.](images/sorted-objects-datastore.png)
+    ![Sorted list of python proxy objects in a datastore.](images/sorted-objects-datastore.png)
 
 	- Run the following script to load the named python object from the datastore into the global workspace.
 
@@ -792,7 +791,7 @@ You can save the python objects you create in one python session and load them i
 
 		The output is similar to the following:
 
-		![list of python model proxy objects in a datastore.](images/model-object-datastore.png)
+    ![list of python model proxy objects in a datastore.](images/model-object-datastore.png)
 
 	-	Run the following script to use the `dt_mod` model from the datastore to make predictions on the test data using the predict function.
 
@@ -807,7 +806,7 @@ You can save the python objects you create in one python session and load them i
 
 		The output is similar to the following:
 
-		![Rows of res_ds after prediction by loaded model.](images/rows-res-ds.png)
+    ![Rows of res_ds after prediction by loaded model.](images/rows-res-ds.png)
 
 	- Run the following script to load the named python object from the datastore into the user's workspace.
 
@@ -821,13 +820,13 @@ You can save the python objects you create in one python session and load them i
 
 		The output is similar to the following:
 
-		![Illustration of a dictionary object containing the models name and value.](images/loaded-dictionaryobject-datastore.png)
+    ![Illustration of a dictionary object containing the models name and value.](images/loaded-dictionaryobject-datastore.png)
 
-		Also, the boolean input **to\_globals** is set to True by default.
+    Also, the boolean input **to\_globals** is set to True by default.
 
-		If **to\_globals=True** then the `oml.ds.load` loads the python object to the global workspace. If **to\_globals=False**, then the `oml.ds.load()` function returns a dictionary object containing the object's name and value.
+    If **to\_globals=True** then the `oml.ds.load` loads the python object to the global workspace. If **to\_globals=False**, then the `oml.ds.load()` function returns a dictionary object containing the object's name and value.
 
-	To learn more about how to use datastores to store python objects click this [link](https://docs.oracle.com/en/database/oracle/machine-learning/oml4py/1/mlpug/save-python-objects-in-database.html#GUID-C02396D1-2B30-47A0-AE27-37B123E15710).
+    To learn more about how to use datastores to store python objects click this [link](https://docs.oracle.com/en/database/oracle/machine-learning/oml4py/1/mlpug/save-python-objects-in-database.html#GUID-C02396D1-2B30-47A0-AE27-37B123E15710).
 
 In this example, you classified customers who are most likely to be positive responders to an Affinity Card loyal program. You built and applied a classification decision tree model using the Sales history (SH) schema data.
 
@@ -840,17 +839,17 @@ You may now **proceed to the next lab**.
 OML4Py enables data scientists to hand-off their user-defined Python functions to application developers for invocation from REST or SQL interfaces, where the database environment spawns and controls the Python engines, loads the user-defined function, and if required, loads the specified data as a Pandas DataFrame. This facilitates making native python machine learning models and predictions readily available for enterprise solutions as well, with the option to leverage data parallelism for greater performance and scalability. Given below are some of the functionalities that OML4Py offers:
 
 1. [Embedded Python Execution](https://docs.oracle.com/en/database/oracle/machine-learning/oml4py/1/mlpug/about-embedded-python-execution.html#GUID-A15F3A62-736A-4276-83F2-7C54BE026639)
-	OML4Py Embedded Python Execution provides users the ability to call user-defined Python functions in one or more Python engines spawned and managed by the Oracle AI Database environment.
+    OML4Py Embedded Python Execution provides users the ability to call user-defined Python functions in one or more Python engines spawned and managed by the Oracle AI Database environment.
 
 2. [Automated Machine Learning (Auto ML)](https://docs.oracle.com/en/database/oracle/machine-learning/oml4py/1/mlpug/about-automl.html#GUID-9F514C2B-1772-4073-807F-3E829D5D558C)
 
-	AutoML provides built-in data science expertise about data analytics and modeling that you can employ to build machine learning models. Given below is an example on how you can automate the above scenario with the help of Auto ML by following the three steps:
+    AutoML provides built-in data science expertise about data analytics and modeling that you can employ to build machine learning models. Given below is an example on how you can automate the above scenario with the help of Auto ML by following the three steps:
 	1. Prepare the Demo data and then rank the classification algorithms from the set of algorithms supported by AutoML using automatic algorithm selection.
-	![The images shows how to prepare the demo data and rank the classification with the help of AutoML.](images/automl-algorithm-selections.png)
+    ![The images shows how to prepare the demo data and rank the classification with the help of AutoML.](images/automl-algorithm-selections.png)
 	2. Identify the most relevant feature subset using automatic feature selection.
-	![It shows how AutoML can be used for selection of relevant features.](images/automl-subset-feature-selection.png)
+    ![It shows how AutoML can be used for selection of relevant features.](images/automl-subset-feature-selection.png)
 	3. Finally tune the hyperparameters for the selected classification algorithm and features using automatic model tuning.
-	![The image shows how to fine tune hyperparameters with help of AutoML](images/automl-hyperparameter-tuning.png)
+    ![The image shows how to fine tune hyperparameters with help of AutoML](images/automl-hyperparameter-tuning.png)
 
 3. [Machine Learning Explainability (MLX)](https://docs.oracle.com/en/database/oracle/machine-learning/oml4py/1/mlpug/explain-model.html#GUID-1936962D-38AD-4E7E-9B96-EEE3EE2BD15C) is used to help explain and interpret the machine learning model by identifying the features that most impact model predictions.
 

@@ -40,32 +40,32 @@ In this step, the `iris` data set is used for illustrative purposes to create a 
 
 1. To use OML4R, you must first import the `ORE` package. To use the overloaded `dplyr` functions (`OREdplyr`) they also must be explicitly loaded. Run the following scripts to import the `ORE`, `OREdplyr` packages, and set the display options:
 
-	```
-	<copy>
-	%r
+    ```
+    <copy>
+    %r
 
-	library(ORE)
-	library(OREdplyr)
-	options(ore.warn.order=FALSE)
-	options(width = 200)
+    library(ORE)
+    library(OREdplyr)
+    options(ore.warn.order=FALSE)
+    options(width = 200)
 
-	</copy>
-	```
+    </copy>
+    ```
 
 2. Use the `ore.push()` function to load an R data.frame object to the database, which creates a temporary table  and returns a proxy object, assigned to the variable `IRIS_TMP`.
 
-	```
-	<copy>
-	%r
+    ```
+    <copy>
+    %r
 
-	IRIS_TMP <- ore.push(iris)
-	z.show(head(IRIS_TMP,7))
-	</copy>
-	```
+    IRIS_TMP <- ore.push(iris)
+    z.show(head(IRIS_TMP,7))
+    </copy>
+    ```
 
-	You use the zeppelin-context `z.show` function to display R objects and proxy object content. By using `z.show`, users can also work with the native Zeppelin visualization options. Here, you display the first few rows of `IRIS_TMP` using `z.show()`.
+    You use the zeppelin-context `z.show` function to display R objects and proxy object content. By using `z.show`, users can also work with the native Zeppelin visualization options. Here, you display the first few rows of `IRIS_TMP` using `z.show()`.
 
-	![First few rows of IRIS_TMP are displayed.](images/rows-iris-temp.png)
+    ![First few rows of IRIS_TMP are displayed.](images/rows-iris-temp.png)
 
 ## Task 2: Create a Persistent Database Table
 
@@ -73,21 +73,21 @@ You can also create a persistent table using the `ore.create` function and speci
 
 1. To create the persistent table IRIS, run the following script.
 
-	```
-	<copy>
-	%r
+    ```
+    <copy>
+    %r
 
-	ore.create(iris, table = "IRIS")
-	cat("\nColumns: ", colnames(IRIS))
+    ore.create(iris, table = "IRIS")
+    cat("\nColumns: ", colnames(IRIS))
 
-	cat("\nShape: ", dim(IRIS))
-	z.show(IRIS)
-	</copy>
-	```
+    cat("\nShape: ", dim(IRIS))
+    z.show(IRIS)
+    </copy>
+    ```
 
-	The output is:
+    The output is:
 
-	![The figure shows the shape, columns, and few rows of table IRIS.](images/shape-iris.png)
+    ![The figure shows the shape, columns, and few rows of table IRIS.](images/shape-iris.png)
 
 ## Task 3: Create a Proxy Object for a Database Object
 
@@ -95,20 +95,20 @@ Use the `ore.sync()` function to create an `ore.frame` object named `DEMO` as a 
 
 1. The argument query uses an optional named character vector specifying queries to use for `ore.frame` object creation.
 
-	```
-	<copy>
-	%r
+    ```
+    <copy>
+    %r
 
-	ore.sync(query = c("DEMO" = "select * from SH.SUPPLEMENTARY_DEMOGRAPHICS"))
-	ore.attach()
+    ore.sync(query = c("DEMO" = "select * from SH.SUPPLEMENTARY_DEMOGRAPHICS"))
+    ore.attach()
 
-	z.show(head(DEMO))
-	</copy>
-	```
+    z.show(head(DEMO))
+    </copy>
+    ```
 
-	In this step, you are viewing a few rows from the `SUPPLEMENTARY_DEMOGRAPHICS` table using the overloaded `head()` function.
+    In this step, you are viewing a few rows from the `SUPPLEMENTARY_DEMOGRAPHICS` table using the overloaded `head()` function.
 
-	![The figure shows few rows of DEMO.](images/head-demo.png)
+    ![The figure shows few rows of DEMO.](images/head-demo.png)
 
 ## Task 4: Explore the Data
 
@@ -127,7 +127,7 @@ In this example, use `dim()`, `summary()` and `crosstab()` functions to explore 
 
     ![The figure shows the rows and columns of an ore.frame.](images/shape-ore-frame.png)
 
-    
+
 
 2. Use the `summary()` function to calculate descriptive statistics that summarize the central tendency, and dispersion of the DEMO table in each numeric column and the length, class, and mode for the character column.
 
@@ -143,39 +143,39 @@ In this example, use `dim()`, `summary()` and `crosstab()` functions to explore 
 
     ```
 
-   		CUST_ID        EDUCATION              OCCUPATION          
-    	Min.   :100001   Length:4500            Length:4500          
-    	1st Qu.:101126   Class :ore.character   Class :ore.character
-    	Median :102250   Mode  :character       Mode  :character     
-    	Mean   :102250                                               
-    	3rd Qu.:103375                                               
-    	Max.   :104500                                               
-    	HOUSEHOLD_SIZE         YRS_RESIDENCE    AFFINITY_CARD    BULK_PACK_DISKETTES
-    	Length:4500            Min.   : 0.000   Min.   :0.0000   Min.   :0.0000    
-    	Class :ore.character   1st Qu.: 3.000   1st Qu.:0.0000   1st Qu.:0.0000    
-    	Mode  :character       Median : 4.000   Median :0.0000   Median :1.0000    
-   		Mean   : 4.022   Mean   :0.2382   Mean   :0.6373    
-   		3rd Qu.: 5.000   3rd Qu.:0.0000   3rd Qu.:1.0000    
-   		Max.   :14.000   Max.   :1.0000   Max.   :1.0000    
-    	FLAT_PANEL_MONITOR HOME_THEATER_PACKAGE BOOKKEEPING_APPLICATION
-    	Min.   :0.0000     Min.   :0.0000       Min.   :0.0000        
-    	1st Qu.:0.0000     1st Qu.:0.0000       1st Qu.:1.0000        
-    	Median :1.0000     Median :1.0000       Median :1.0000        
-    	Mean   :0.5771     Mean   :0.5642       Mean   :0.8851        
-    	3rd Qu.:1.0000     3rd Qu.:1.0000       3rd Qu.:1.0000        
-    	Max.   :1.0000     Max.   :1.0000       Max.   :1.0000        
-    	PRINTER_SUPPLIES  Y_BOX_GAMES     OS_DOC_SET_KANJI     COMMENTS           
-    	Min.   :1        Min.   :0.0000   Min.   :0.000000   Length:4500          
-    	1st Qu.:1        1st Qu.:0.0000   1st Qu.:0.000000   Class :ore.character
-    	Median :1        Median :0.0000   Median :0.000000   Mode  :character     
-    	Mean   :1        Mean   :0.3124   Mean   :0.002444                        
-    	3rd Qu.:1        3rd Qu.:1.0000   3rd Qu.:0.000000                        
-    	Max.   :1        Max.   :1.0000   Max.   :1.000000
+   	CUST_ID        EDUCATION              OCCUPATION          
+    Min.   :100001   Length:4500            Length:4500          
+    1st Qu.:101126   Class :ore.character   Class :ore.character
+    Median :102250   Mode  :character       Mode  :character     
+    Mean   :102250                                               
+    3rd Qu.:103375                                               
+    Max.   :104500                                               
+    HOUSEHOLD_SIZE         YRS_RESIDENCE    AFFINITY_CARD    BULK_PACK_DISKETTES
+    Length:4500            Min.   : 0.000   Min.   :0.0000   Min.   :0.0000    
+    Class :ore.character   1st Qu.: 3.000   1st Qu.:0.0000   1st Qu.:0.0000    
+    Mode  :character       Median : 4.000   Median :0.0000   Median :1.0000    
+   	Mean   : 4.022   Mean   :0.2382   Mean   :0.6373    
+   	3rd Qu.: 5.000   3rd Qu.:0.0000   3rd Qu.:1.0000    
+   	Max.   :14.000   Max.   :1.0000   Max.   :1.0000    
+    FLAT_PANEL_MONITOR HOME_THEATER_PACKAGE BOOKKEEPING_APPLICATION
+    Min.   :0.0000     Min.   :0.0000       Min.   :0.0000        
+    1st Qu.:0.0000     1st Qu.:0.0000       1st Qu.:1.0000        
+    Median :1.0000     Median :1.0000       Median :1.0000        
+    Mean   :0.5771     Mean   :0.5642       Mean   :0.8851        
+    3rd Qu.:1.0000     3rd Qu.:1.0000       3rd Qu.:1.0000        
+    Max.   :1.0000     Max.   :1.0000       Max.   :1.0000        
+    PRINTER_SUPPLIES  Y_BOX_GAMES     OS_DOC_SET_KANJI     COMMENTS           
+    Min.   :1        Min.   :0.0000   Min.   :0.000000   Length:4500          
+    1st Qu.:1        1st Qu.:0.0000   1st Qu.:0.000000   Class :ore.character
+    Median :1        Median :0.0000   Median :0.000000   Mode  :character     
+    Mean   :1        Mean   :0.3124   Mean   :0.002444                        
+    3rd Qu.:1        3rd Qu.:1.0000   3rd Qu.:0.000000                        
+    Max.   :1        Max.   :1.0000   Max.   :1.000000
 
-    	```
-    
+    ```
 
-![The figure shows the output of the summary function.](images/summary-demo.png)
+
+    ![The figure shows the output of the summary function.](images/summary-demo.png)
 
 
 3. Use the `crosstab()` function to perform a cross-column analysis of an `ore.frame` object in the database. The `crosstab()` function computes a cross-tabulation of two or more columns. By default, it computes a frequency table for the columns unless a column and an aggregation function have been passed to it.
@@ -201,17 +201,17 @@ In this example, use `dim()`, `summary()` and `crosstab()` functions to explore 
 
 4. Run the following script to view the distribution of `HOUSEHOLD_SIZE` according to `AFFINITY_CARD` responders. Click on the Bar chart, then click on settings. Drag the fields to titles as `HOUSEHOLD_SIZE` to keys, `AFFINITY_CARDS`  to groups, and `ORE.FREQ` to values. The fields will automatically change to `ORE.FREQ` SUM. Click on Stacked to get the required view.
 
-	```
-	<copy>
-	%r
+    ```
+    <copy>
+    %r
 
-	z.show(ore.crosstab(AFFINITY_CARD~HOUSEHOLD_SIZE,DEMO))
-	</copy>
-	```
+    z.show(ore.crosstab(AFFINITY_CARD~HOUSEHOLD_SIZE,DEMO))
+    </copy>
+    ```
 
-	The output is:
+    The output is:
 
-	![The figure shows the distribution of HOUSEHOLD_SIZE according to AFFINITY_CARD responders.](images/distribution-household-affinity.png)
+    ![The figure shows the distribution of HOUSEHOLD_SIZE according to AFFINITY_CARD responders.](images/distribution-household-affinity.png)
 
 ## Task 5: Prepare the Data
 
@@ -247,48 +247,48 @@ In this step, you will create a proxy object DEMO2 by selecting columns from the
 
 3. In this example, you are splitting the DEMO2 data with 60 percent of the records for the TRAIN data set and 40 percent for the TEST data set. The `sample()` function gives a simple random sample of elements. Here, the `sample()` function produces the sampled set of indices to identify the records for the training data set within the variable index.  Use the `setdiff` function to create the test data set as the complement of the training data set.
 
-	> **_NOTE:_**  In OML4R, instead of pulling the data from the database and then sampling, you can sample directly in the database and then pull only those records that are part of the sample. By sampling in the database, you minimize data `movement` and you can work with larger data sets. Note that the ordering framework integer row indexing in the transparency layer is what enables this capability.
+    > **_NOTE:_**  In OML4R, instead of pulling the data from the database and then sampling, you can sample directly in the database and then pull only those records that are part of the sample. By sampling in the database, you minimize data `movement` and you can work with larger data sets. Note that the ordering framework integer row indexing in the transparency layer is what enables this capability.
 
-	```r
-	<copy>
-	%r
+    ```r
+    <copy>
+    %r
 
-	# Set seed to ensure that this split is replicable
-	set.seed(1)
-	rownames(DEMO2) <- DEMO2$CUST_ID
+    # Set seed to ensure that this split is replicable
+    set.seed(1)
+     rownames(DEMO2) <- DEMO2$CUST_ID
 
-	# The R Sample function produces a vector of random set of indices of size trainingDataSize elements
-	trainingDataSize <- .6 * nrow(DEMO2)
-	index <- sample(1:nrow(DEMO2),trainingDataSize)
+    # The R Sample function produces a vector of random set of indices of size trainingDataSize elements
+    trainingDataSize <- .6 * nrow(DEMO2)
+    index <- sample(1:nrow(DEMO2),trainingDataSize)
 
-	# Create training data set
-	TRAIN <- DEMO2[index,]
+    # Create training data set
+    TRAIN <- DEMO2[index,]
 
-	# Create test data set
-	# setdiff is a set that contains the elements of first element such that they are not present in the second element.
-	TEST <- DEMO2[setdiff(1:nrow(DEMO2),index),]
+    # Create test data set
+    # setdiff is a set that contains the elements of first element such that they are not present in the second element.
+    TEST <- DEMO2[setdiff(1:nrow(DEMO2),index),]
 
-	class(TRAIN)
-	cat("\nTraining data: ")
-	dim(TRAIN)
+    class(TRAIN)
+    cat("\nTraining data: ")
+    dim(TRAIN)
 
-	class(TEST)
-	cat("\nTest data: ")
-	dim(TEST)
-	</copy>
-	```
+    class(TEST)
+    cat("\nTest data: ")
+    dim(TEST)
+    </copy>
+    ```
 
-	The output is:
+    The output is:
 
-	![Test data and training data.](images/output-test-training-data.png)
+    ![Test data and training data.](images/output-test-training-data.png)
 
 
-	```r
-	'ore.frame' Training data:
-	2700. 13
-	'ore.frame' Test data:
-	1800. 13
-	```
+    ```r
+    'ore.frame' Training data:
+    2700. 13
+    'ore.frame' Test data:
+    1800. 13
+    ```
 
 Since we’ll be using automatic data preparation provided by the in-database algorithms, no further data preparation is required.
 
@@ -304,7 +304,7 @@ Use the `ore.odmDT` function to build a Decision Tree model. You can build a mod
 
     dt_mod <- ore.odmDT(AFFINITY_CARD~.,
                         TRAIN,
-    					odm.settings= list(model_name="DT_CLAS_MODEL"))
+                        odm.settings= list(model_name="DT_CLAS_MODEL"))
     </copy>
     ```
 
@@ -326,40 +326,39 @@ Use the `ore.odmDT` function to build a Decision Tree model. You can build a mod
 
 3. Run the following script to specify model settings and build a Decision Tree model:
 
-	```
-	<copy>
-	%r
+    ```
+    <copy>
+    %r
 
-	settings = list(model_name="DT_CLAS_MODEL")
+    settings = list(model_name="DT_CLAS_MODEL")
 
-	dt_mod <- ore.odmDT(AFFINITY_CARD~.,
-						TRAIN,
-						auto.data.prep = TRUE,
-						cost.matrix = NULL,
-						impurity.metric = "gini",
-						max.depth = 7,
-						min.pct.node = 0.05,
-						min.pct.split = 0.1,
-						min.rec.node = 10,
-						min.rec.split = 20,
-						na.action = na.pass,
-						odm.settings= settings)
-	</copy>
-	```
+    dt_mod <- ore.odmDT(AFFINITY_CARD~.,
+                        TRAIN,
+                        auto.data.prep = TRUE,
+                        cost.matrix = NULL,
+                        impurity.metric = "gini",
+                        max.depth = 7,
+                        min.pct.node = 0.05,
+                        min.pct.split = 0.1,
+                        min.rec.node = 10,
+                        min.rec.split = 20,
+                        na.action = na.pass,
+                        odm.settings= settings)
+    </copy>
+    ```
 
-	The following is the list of model settings that are applied in the example:
+    The following is the list of model settings that are applied in the example:
 
-	* `auto.data.prep`: A logical value that specifies whether to use automatic data preparation for model building.
-	* `impurity.metric`: Specifies tree impurity metric for a Decision Tree model. Tree algorithms seek the best column/attribute and values for splitting data at each node. The best splitter and split value are those that result in the largest increase in target value homogeneity (purity) for the entities in the node. Purity in the decision trees algorithm can use either gini or entropy  as the purity metric. By default, the algorithm uses gini.
-	* `max.depth`: Specifies the criteria for splits: maximum tree depth (the maximum number of nodes between the root and any leaf node, including the leaf node). The default is 7.
-	* `min.pct.node`: Specifies the minimum number of training rows in a node expressed as a percentage of the rows in the training data. The default value is 0.05, indicating 0.05%.
-	* `min.pct.split`: Specifies the minimum number of rows required to consider splitting a node expressed as a percentage of the training rows. The default value is 0.1, indicating 0.1%.
-	* `min.rec.node`: Specifies the minimum number of rows in a node. The default value is 10.
-	* `min.rec.split`: Specifies the criteria for splits: minimum number of records in a parent node expressed as a value. No split is attempted if the number of records is below this value. The default value is 20.
-	* `odm.settings` : See step 7 where it has been discussed in detail.
+    * `auto.data.prep`: A logical value that specifies whether to use automatic data preparation for model building.
+    * `impurity.metric`: Specifies tree impurity metric for a Decision Tree model. Tree algorithms seek the best column/attribute and values for splitting data at each node. The best splitter and split value are those that result in the largest increase in target value homogeneity (purity) for the entities in the node. Purity in the decision trees algorithm can use either gini or entropy  as the purity metric. By default, the algorithm uses gini.
+    * `max.depth`: Specifies the criteria for splits: maximum tree depth (the maximum number of nodes between the root and any leaf node, including the leaf node). The default is 7.
+    * `min.pct.node`: Specifies the minimum number of training rows in a node expressed as a percentage of the rows in the training data. The default value is 0.05, indicating 0.05%.
+    * `min.pct.split`: Specifies the minimum number of rows required to consider splitting a node expressed as a percentage of the training rows. The default value is 0.1, indicating 0.1%.
+    * `min.rec.node`: Specifies the minimum number of rows in a node. The default value is 10.
+    * `min.rec.split`: Specifies the criteria for splits: minimum number of records in a parent node expressed as a value. No split is attempted if the number of records is below this value. The default value is 20.
+    * `odm.settings` : See step 7 where it has been discussed in detail.
 
 To get a complete list of information on the parameters available for the R interface to the in-database Decision Tree algorithm run the script below. Refer to [shared settings](https://docs.oracle.com/en/database/oracle/machine-learning/oml4r/2.0.0/oreug/oml4r-classes-that-provide-access-database-ml-algorithm1.html#GUID-42BDAC50-3951-48A0-A26D-693D5407DD44) for a full list of settings available to the other in-database algorithms.
-
 
 ```
 <copy>
