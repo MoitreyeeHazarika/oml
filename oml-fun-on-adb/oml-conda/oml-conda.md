@@ -15,6 +15,7 @@ Conda is an open source package and environment management system that enables t
 The Conda environments and package installation are done by the administrator (ADMIN role). You can then download and activate the environment in an OML notebook, logged in as a user with the OML_DEVELOPER role.
 
 >**Note:** Conda environments can be used with OML4Py and OML4R embedded execution from the Python, R, SQL, and REST APIs.
+
 ### Objectives
 
 In this lab, you will learn how to:
