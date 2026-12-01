@@ -314,9 +314,9 @@ The steps in task 5 must be performed as the non-ADMIN OML user with the `OML_DE
 
 
 2. Run the following command in a ``%conda`` paragraph to list the packages available in the R environment:
-   	```
-   	<copy>
-   	%conda
+    	```
+    	<copy>
+    	%conda
 
     list
     </copy>

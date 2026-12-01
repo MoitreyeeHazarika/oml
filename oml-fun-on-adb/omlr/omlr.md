@@ -142,7 +142,7 @@ In this example, use `dim()`, `summary()` and `crosstab()` functions to explore 
 
     ```
 
-   	CUST_ID        EDUCATION              OCCUPATION          
+    	CUST_ID        EDUCATION              OCCUPATION          
     Min.   :100001   Length:4500            Length:4500          
     1st Qu.:101126   Class :ore.character   Class :ore.character
     Median :102250   Mode  :character       Mode  :character     
@@ -153,9 +153,9 @@ In this example, use `dim()`, `summary()` and `crosstab()` functions to explore 
     Length:4500            Min.   : 0.000   Min.   :0.0000   Min.   :0.0000    
     Class :ore.character   1st Qu.: 3.000   1st Qu.:0.0000   1st Qu.:0.0000    
     Mode  :character       Median : 4.000   Median :0.0000   Median :1.0000    
-   	Mean   : 4.022   Mean   :0.2382   Mean   :0.6373    
-   	3rd Qu.: 5.000   3rd Qu.:0.0000   3rd Qu.:1.0000    
-   	Max.   :14.000   Max.   :1.0000   Max.   :1.0000    
+    	Mean   : 4.022   Mean   :0.2382   Mean   :0.6373    
+    	3rd Qu.: 5.000   3rd Qu.:0.0000   3rd Qu.:1.0000    
+    	Max.   :14.000   Max.   :1.0000   Max.   :1.0000    
     FLAT_PANEL_MONITOR HOME_THEATER_PACKAGE BOOKKEEPING_APPLICATION
     Min.   :0.0000     Min.   :0.0000       Min.   :0.0000        
     1st Qu.:0.0000     1st Qu.:0.0000       1st Qu.:1.0000        
@@ -575,12 +575,12 @@ OML4R provides functions for managing the objects in the datastore, such as `ore
 
     IRIS_TMP <- ore.sync(table='IRIS')
 
-   	ore.save(IRIS_TMP, RES_DF,
-   	         name="ds_rdata",
-   	         overwrite=TRUE,
-   			 description="r datasets")
-   	</copy>
-   	```
+    	ore.save(IRIS_TMP, RES_DF,
+    	         name="ds_rdata",
+    	         overwrite=TRUE,
+    			 description="r datasets")
+    	</copy>
+    	```
 
     - Run the script below to save the `dt_mod` model proxy object created above to the `ds_rmodel` datastore. When the grantable boolean argument is set to TRUE (grantable=TRUE), other users can be granted the read privilege on the object. Argument grantable is ignored when used with argument overwrite or append.
 

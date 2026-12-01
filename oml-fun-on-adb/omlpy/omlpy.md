@@ -73,7 +73,7 @@ This step illustrates how you can access the OML4Py Classification DT notebook a
     import pandas as pd
     import oml
 
-   	import warnings
+    	import warnings
     warnings.simplefilter(action='ignore', category=FutureWarning)
     </copy>
     ```
@@ -272,7 +272,7 @@ Use the `oml.dt` class to build a Decision Tree model. You can build a model wit
 
     ```
 
-The `oml.dt` class uses the Decision Tree algorithm for classification and a model object `dt_mod` is created with the default parameter settings.  The **fit** function builds the Decision Tree model according to the training data and parameter settings.
+    The `oml.dt` class uses the Decision Tree algorithm for classification and a model object `dt_mod` is created with the default parameter settings.  The **fit** function builds the Decision Tree model according to the training data and parameter settings.
 
     Model Name: DT_CLAS_MODEL
     Model Owner: OMLUSER
