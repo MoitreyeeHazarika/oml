@@ -46,19 +46,19 @@ This lab assumes you have:
 
     ![Paragraph finished](images/timeseries-para-finished.png)
 
-In this notebook you are using the `SALES` table from the `SH` schema. You can access the table by running the `SELECT` statements in OML Notebooks.
+    In this notebook you are using the `SALES` table from the `SH` schema. You can access the table by running the `SELECT` statements in OML Notebooks.
 
-The following table displays information about the attributes from the `SALES` table:
+    The following table displays information about the attributes from the `SALES` table:
 
-| Attribute Name | Information |
-| --- | --- |
-| `PROD_ID`  |The ID of the product  |
-| `CUST_ID` |The ID of the customer | More text |
-| `TIME_ID` | The timestamp of the purchase of the product in yyy-mm-dd hh:mm:ss format | More text |
-| `CHANNEL_ID` | The channel ID of the channel sales data|
-|`PROMO_ID` | The product promotion ID|
-|`QUANTITY_SOLD` |The number of items sold|
-|`AMOUNT_SOLD` |	The amount or sales data|
+    | Attribute Name | Information |
+    | --- | --- |
+    | `PROD_ID`  |The ID of the product  |
+    | `CUST_ID` |The ID of the customer | More text |
+    | `TIME_ID` | The timestamp of the purchase of the product in yyy-mm-dd hh:mm:ss format | More text |
+    | `CHANNEL_ID` | The channel ID of the channel sales data|
+    |`PROMO_ID` | The product promotion ID|
+    |`QUANTITY_SOLD` |The number of items sold|
+    |`AMOUNT_SOLD` |	The amount or sales data|
 
 ## Task 2: Prepare the Data
 
@@ -113,7 +113,7 @@ The following steps help you to create a view and view the data:
     </copy>
     ```
 
-	![Displays few rows from the created view](images/timeseries-table-view.png)
+    ![Displays few rows from the created view](images/timeseries-table-view.png)
 
 ## Task 3: Build Your Model
 
@@ -217,13 +217,13 @@ Evaluate your model by viewing diagnostic metrics and performing quality checks.
     </copy>
     ```
 
-	![Review diagnostic metrics](images/timeseries-diagnosticview.png)
+    ![Review diagnostic metrics](images/timeseries-diagnosticview.png)
 
-The `DM$VG` view for time series contains the global information of the model along with the estimated smoothing constants, the estimated initial state, and global diagnostic measures.
+    The `DM$VG` view for time series contains the global information of the model along with the estimated smoothing constants, the estimated initial state, and global diagnostic measures.
 
-- `NAME`: Indicates the diagnostic attribute name.
-- `NUMERIC_VALUE`: Indicates the calculated statistical value for the model.
-- `STRING_VALUE`: Indicates alphanumeric values for the diagnostic parameter.
+    - `NAME`: Indicates the diagnostic attribute name.
+    - `NUMERIC_VALUE`: Indicates the calculated statistical value for the model.
+    - `STRING_VALUE`: Indicates alphanumeric values for the diagnostic parameter.
 
     A few parameters to note for an exponential smoothing algorithm are:
     - `ALPHA`: Indicates the smoothing constant.
@@ -234,7 +234,7 @@ The `DM$VG` view for time series contains the global information of the model al
 
 In exponential smoothing, a series extends infinitely into the past, but that influence of past on future decays smoothly and exponentially fast. The smooth rate of decay is expressed by one or more smoothing constants. The smoothing constants are parameters that the model estimates. These smoothing constants are represented as _α_, _β_, and _γ_. Values of a smoothing constant near one put almost all weight on the most recent observations. Values of a smoothing constant near zero allow the distant past observations to have a large influence.
 
-Note that _α_ is associated with the error or noise of the series, _β_ is associated with the trend, and _γ_ is associated with the seasonality factors.
+>**Note:**  _α_ is associated with the error or noise of the series, _β_ is associated with the trend, and _γ_ is associated with the seasonality factors.
 
 ## Task 5: Access Forecasts from Your Model
 
@@ -253,17 +253,18 @@ For a time series model, you use the `DM$VP` view to retrieve the forecasts for 
     </copy>
     ```
 
-    	![The image displays the forecast using the DM$VP model detail view](images/timeseries-forecast.png)
-    	In this step, the forecast shows the amount sold along with the `case_id`. The forecasts display upper and lower confidence bounds showing that the estimates can vary between those values.
+    ![The image displays the forecast using the DM$VP model detail view](images/timeseries-forecast.png)
+    In this step, the forecast shows the amount sold along with the `case_id`. The forecasts display upper and lower confidence bounds showing that the estimates can vary between those values.
 
-    	Examine the statement:
-    	- `TO_CHAR(CASE_ID,'YYYY-MON') DATE_ID`: The `DATE_ID` column has timestamp or `case_id` extracted in year-month (yyyy-mon) format.
-    	- `round(VALUE,2) ACTUAL_SOLD`: Specifies the `AMOUNT_SOLD` value as `ACTUAL_SOLD` rounded to two decimal places.
-    	- `round(PREDICTION,2) FORECAST_SOLD`: Specifies the predicted value as `FORECAST_SOLD` rounded to two decimal places.
-    	- `round(LOWER,2) LOWER_BOUND, round(UPPER,2) UPPER_BOUND`: Specifies the lower and upper confidence levels rounded to two decimal places.
+    Examine the statement:
+    - `TO_CHAR(CASE_ID,'YYYY-MON') DATE_ID`: The `DATE_ID` column has timestamp or `case_id` extracted in year-month (yyyy-mon) format.
+    - `round(VALUE,2) ACTUAL_SOLD`: Specifies the `AMOUNT_SOLD` value as `ACTUAL_SOLD` rounded to two decimal places.
+    - `round(PREDICTION,2) FORECAST_SOLD`: Specifies the predicted value as `FORECAST_SOLD` rounded to two decimal places.
+    - `round(LOWER,2) LOWER_BOUND, round(UPPER,2) UPPER_BOUND`: Specifies the lower and upper confidence levels rounded to two decimal places.
 
 2. To see a visual representation of the predictions in OML Notebooks, run the same query above without ```DESC``` in the ```ORDER BY``` clause. Click the Line Chart graph and apply the following settings:
-Click on the **Settings** icon ![settings icon](images/settings-icon.png). In the settings dialog, click on **Series to Show** and click `FORECASTED_SOLD`, `ACTUAL_SOLD`, `LOWER_BOUND`, and `UPPER_BOUND`. In the **Group_by** field, select `DATE_ID`. In the **Aggregate Duplicates** field, click on the drop down menu and select `Average`. Click on the close icon X to exit the dialog.   
+
+    Click on the **Settings** icon ![settings icon](images/settings-icon.png). In the settings dialog, click on **Series to Show** and click `FORECASTED_SOLD`, `ACTUAL_SOLD`, `LOWER_BOUND`, and `UPPER_BOUND`. In the **Group_by** field, select `DATE_ID`. In the **Aggregate Duplicates** field, click on the drop down menu and select `Average`. Click on the close icon X to exit the dialog.   
 
     ```
     <copy>
@@ -276,11 +277,14 @@ Click on the **Settings** icon ![settings icon](images/settings-icon.png). In th
     </copy>
     ```
 
-  ![Line Chart icon](images/timeseries-line-chart.png)
+    ![Line Chart icon](images/timeseries-line-chart.png)
 
-  ![Settings of the time series forecast](images/timeseries-graph-settings-new.png)
+    Here's the settings of the time series forecast:
+    ![Settings of the time series forecast](images/timeseries-graph-settings-new.png)
 
-  ![A visual representation of the forecast](images/timeseries-forecast-graph-new.png)
+    Here's a visual representation of the forecast:
+
+    ![A visual representation of the forecast](images/timeseries-forecast-graph-new.png)
 
 This completes the prediction step. The model has successfully forecast sales for the next four quarters. You may now **proceed to the next lab**.
 

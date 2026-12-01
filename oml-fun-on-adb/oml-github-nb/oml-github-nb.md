@@ -46,20 +46,20 @@ To create a GitHub credential:
 
 3. On the Create Credentials dialog, provide the following details: 
 
-	![Create Credential dialog](images/create-credentials-dialog.png)
+    ![Create Credential dialog](images/create-credentials-dialog.png)
 
-	* **Name:** This is a name to identify this credential. 
-	* **Provider:** This is the name of the external repository. Currently, only the GitHub repository is supported.
-	* **Email:** This is the email ID of the Git user that created the repository. The maximum limit is 128 characters.
-	* **Token:** This is the Personal Access Token, a secure method to authenticate with GitHub repository. You can generate it from your GitHub profile. 
+    * **Name:** This is a name to identify this credential. 
+    * **Provider:** This is the name of the external repository. Currently, only the GitHub repository is supported.
+    * **Email:** This is the email ID of the Git user that created the repository. The maximum limit is 128 characters.
+    * **Token:** This is the Personal Access Token, a secure method to authenticate with GitHub repository. You can generate it from your GitHub profile. 
 
-	> **Note:** See _Task 2: Generate Personal Access Token_ for details.
+    > **Note:** See _Task 2: Generate Personal Access Token_ for details.
 
-	* Click **Create**.
+    * Click **Create**.
 
-	This completes the task of creating the credentials and takes you back to the GitHub Credentials page. The user credential that you just created is now listed on this page. 
+This completes the task of creating the credentials and takes you back to the GitHub Credentials page. The user credential that you just created is now listed on this page. 
 
-	![GitHub Credentials page](images/github-credentials-page-2.png)
+![GitHub Credentials page](images/github-credentials-page-2.png)
 
 ## Task 2: Generate Personal Access Token
 
@@ -148,29 +148,29 @@ To edit and sync the changes in your GitHub notebook:
 
 2. Once the notebook is opened in the Notebook editor, run the following script in a %python paragraph:
 
-    	```
-    	<copy>
-    	%python
+    ```
+    <copy>
+    %python
 
-    	data = [
-    		["Asia", "India", 800],
-    		["Asia", "China", 900],
-    		["Asia", "Japan", 425],
-    		["Europe", "Germany", 383],
-    		["Europe", "France", 467],
-    		["Europe", "Italy", 360],
-    		["Africa", "Nigeria", 416],
-    		["Africa", "Egypt", 510],
-    		["Americas", "USA", 631],
-    		["Americas", "Brazil", 413]
-    	]
+    data = [
+        ["Asia", "India", 800],
+        ["Asia", "China", 900],
+        ["Asia", "Japan", 425],
+        ["Europe", "Germany", 383],
+        ["Europe", "France", 467],
+        ["Europe", "Italy", 360],
+        ["Africa", "Nigeria", 416],
+        ["Africa", "Egypt", 510],
+        ["Americas", "USA", 631],
+        ["Americas", "Brazil", 413]
+    ]
 
-    	print("Continent\tCountry\tPopulation")
-    	for row in data:
-    		print(f"{row[0]}\t{row[1]}\t{row[2]}")
+    print("Continent\tCountry\tPopulation")
+    for row in data:
+        print(f"{row[0]}\t{row[1]}\t{row[2]}")
 
-    	</copy>
-    	```
+    </copy>
+    ```
 
 3. After running the paragraph in your notebook, click ![Image](images/git-icon.png) on the top of the notebook editor. This opens the **Version Control** pane on the right. Click **Commit & Push.** The Commit and Push dialog opens. 
 
@@ -199,7 +199,7 @@ To edit and sync the changes in your GitHub notebook:
     ![Pull Confirmation message](images/notebook-pulled.png)
 
 6. **Change branch and pull changes:** To change the branch from the default `main`, paste the name of the branch in the **Current branch** field. In this example, there is already a branch by the name `oml-notebook`. This is pasted in the **Current branch** field here. Click ![Image](images/checkout.png). This changes the branch and pulls all changes in the notebook from the updated branch to your cloned copy in Oracle Machine Learning UI. Once complete, it displays the confirmation message: Current branch is set to <branch name>.
-	![Branch change confirmation message](images/branch-change.png)
+    ![Branch change confirmation message](images/branch-change.png)
 
 This completes the task of accessing the GitHub interface pages in Oracle Machine Learning UI, creating a GitHub credential, cloning and importing a GitHub notebook, and editing and syncing your GitHub notebook.  You may now **proceed to the next lab**.
 

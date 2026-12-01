@@ -132,6 +132,7 @@ To add and run a Feature Selection node:
     * **Mining Function:** The Mining function selected is **Classification**.
 
     >**Note**: The selection of mining function is automatic. It depends on the target you selected. However, you can override it.
+    
     * **Case id column name:** Select `CUST_ID`.
 
     >**Note:** If the **Settings** pane is not visible, click the << icon open at the bottom to expand the pane.

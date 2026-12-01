@@ -161,7 +161,7 @@ You can obtain this URL information from **Oracle Machine Learning RESTful servi
     <copy>curl -i -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header "Authorization: Bearer ${token}" "${omlservice}/omlusers/api/oauth2/v1/token/revoke"</copy>
     ```
 
-  Running the command above produces a result similar to this:
+    Running the command above produces a result similar to this:
 
     ```
     HTTP/1.1 200 OK
@@ -320,7 +320,7 @@ You can obtain this URL information from **Oracle Machine Learning RESTful servi
 
     ```
 
-   The command above applies the filters and produces the following result:
+    The command above applies the filters and produces the following result:
 
     ```
     {
@@ -366,7 +366,7 @@ You can obtain this URL information from **Oracle Machine Learning RESTful servi
 
     ```
 
-   The endpoint details of the model with the model URI `nb_cust360` are displayed below:
+    The endpoint details of the model with the model URI `nb_cust360` are displayed below:
 
     ```
     {
@@ -613,8 +613,8 @@ You can obtain this URL information from **Oracle Machine Learning RESTful servi
 
     ```
 
-   Here's the result of running the command above. Two summary statements have been returned as the topN parameter was set to 2.
-For each summary, an associated weight is also returned.
+    Here's the result of running the command above. Two summary statements have been returned as the topN parameter was set to 2.
+    For each summary, an associated weight is also returned.
 
     ```
     [
@@ -631,7 +631,7 @@ For each summary, an associated weight is also returned.
        }
       ]
      }
-   ]
+    ]
 
     ```
 

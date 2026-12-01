@@ -128,7 +128,6 @@ In this example, use `dim()`, `summary()` and `crosstab()` functions to explore 
     ![The figure shows the rows and columns of an ore.frame.](images/shape-ore-frame.png)
 
 
-
 2. Use the `summary()` function to calculate descriptive statistics that summarize the central tendency, and dispersion of the DEMO table in each numeric column and the length, class, and mode for the character column.
 
     ```
@@ -247,7 +246,7 @@ In this step, you will create a proxy object DEMO2 by selecting columns from the
 
 3. In this example, you are splitting the DEMO2 data with 60 percent of the records for the TRAIN data set and 40 percent for the TEST data set. The `sample()` function gives a simple random sample of elements. Here, the `sample()` function produces the sampled set of indices to identify the records for the training data set within the variable index.  Use the `setdiff` function to create the test data set as the complement of the training data set.
 
-    > **_NOTE:_**  In OML4R, instead of pulling the data from the database and then sampling, you can sample directly in the database and then pull only those records that are part of the sample. By sampling in the database, you minimize data `movement` and you can work with larger data sets. Note that the ordering framework integer row indexing in the transparency layer is what enables this capability.
+    > **NOTE:**  In OML4R, instead of pulling the data from the database and then sampling, you can sample directly in the database and then pull only those records that are part of the sample. By sampling in the database, you minimize data `movement` and you can work with larger data sets. Note that the ordering framework integer row indexing in the transparency layer is what enables this capability.
 
     ```r
     <copy>
@@ -424,56 +423,56 @@ Evaluate the in-database model proxy object using various approaches. Make predi
 
 3. Evaluate your model using the ROC curve chart, Lift chart, and Distribution chart. The ROC curve also applies to binary classification and requires the designation of the positive class. These are metrics for comparing predicted and actual target values in a classification model. A lift chart also applies to binary classifications requiring the designation of the positive class. It measures the degree to which the predictions of a classification model are better than randomly generated predictions. The distribution chart here is a density plot of the predicted responders vs. the predicted non-responders. A density plot is a distribution of a numeric variable and gives an idea of the shape, number of peaks, skewness, etc. Here is a custom script to generate the metrics and charts as described above. Run the script below:
 
-	```
-	<copy>
-	%r
+    ```
+    <copy>
+    %r
 
-	# BAR PLOT
-	res <- ore.pull(RES_DF)
-	sensitivity <- res[order(res$"PROB_1",decreasing = TRUE), ]
-	sens <- sum(sensitivity$"PROB_0")/sum(sensitivity$"PROB_0") - cumsum(sensitivity$"PROB_0")/sum(sensitivity$"PROB_0")
-	spec <- cumsum(sensitivity$"PROB_1")/sum(sensitivity$"PROB_1")
+    # BAR PLOT
+    res <- ore.pull(RES_DF)
+    sensitivity <- res[order(res$"PROB_1",decreasing = TRUE), ]
+    sens <- sum(sensitivity$"PROB_0")/sum(sensitivity$"PROB_0") - cumsum(sensitivity$"PROB_0")/sum(sensitivity$"PROB_0")
+    spec <- cumsum(sensitivity$"PROB_1")/sum(sensitivity$"PROB_1")
 
-	# LIFT CHART
-	decile2 <- quantile(sensitivity$"PROB_1", probs = seq(.1, .9, by = .1))
-	df_sens <- as.data.frame(sensitivity$"PROB_1", col.names = c("sens"))
-	df_sens$decile = as.numeric(cut(1-cumsum(df_sens$sens), breaks=10))
+    # LIFT CHART
+    decile2 <- quantile(sensitivity$"PROB_1", probs = seq(.1, .9, by = .1))
+    df_sens <- as.data.frame(sensitivity$"PROB_1", col.names = c("sens"))
+    df_sens$decile = as.numeric(cut(1-cumsum(df_sens$sens), breaks=10))
 
-	# DISTRIBUTION CHART
-	dx <- density(res$"PROB_0")
-	dx2 <- density(res$"PROB_1")
+    # DISTRIBUTION CHART
+    dx <- density(res$"PROB_0")
+    dx2 <- density(res$"PROB_1")
 
-	# PLOTS 3 in 1 , with specific width and height
-	par(mfrow=c(1,3))
-	options(repr.plot.width=8, repr.plot.height=3)
+    # PLOTS 3 in 1 , with specific width and height
+    par(mfrow=c(1,3))
+    options(repr.plot.width=8, repr.plot.height=3)
 
-	plot(1 - spec, sens, type = "l",
-	     col = "darkred", ylab = "Sensitivity",
-		 xlab = "1 - Specificity", main = 'ROC Curve')
+    plot(1 - spec, sens, type = "l",
+         col = "darkred", ylab = "Sensitivity",
+         xlab = "1 - Specificity", main = 'ROC Curve')
     abline(c(0,0),c(1,1))
-	text(0.6, 0.2,
-	     paste(" AUC = ",
-		 	   round(sum(spec*diff(c(0, 1 - sens))),3)))
+    text(0.6, 0.2,
+        paste(" AUC = ",
+               round(sum(spec*diff(c(0, 1 - sens))),3)))
 
-	barplot(table(df_sens$decile),
-	        xlab = 'Decile', ylab = 'Actual Targets',
-			main = 'Lift Chart', col = "darkred")
+    barplot(table(df_sens$decile),
+            xlab = 'Decile', ylab = 'Actual Targets',
+            main = 'Lift Chart', col = "darkred")
 
-	par(mar = c(6, 4, 4, 2))
-	plot(dx, lwd = 2, col = "darkgreen",
+    par(mar = c(6, 4, 4, 2))
+    plot(dx, lwd = 2, col = "darkgreen",
          main = "Probability Densities")
-	lines(dx2, lwd = 2, col = "darkred")
-	legend(x = "bottom", legend = c("Negative","Positive"),
+    lines(dx2, lwd = 2, col = "darkred")
+    legend(x = "bottom", legend = c("Negative","Positive"),
            col = c("darkred","darkgreen"),
            lwd = 1,bty = "n",
            xpd = TRUE,inset = c(0, -0.36),
            horiz = TRUE)  
-	</copy>
-	```
+    </copy>
+    ```
 
-	The output is:
+    The output is:
 
-	![The figure shows the model evaluation using ROC curve chart, Lift chart, and Distribution chart.](images/roc-lift-distribution-chart.png)
+    ![The figure shows the model evaluation using ROC curve chart, Lift chart, and Distribution chart.](images/roc-lift-distribution-chart.png)
 
 ## Task 8: Score Data for Deployment Using Your Model
 
@@ -494,17 +493,17 @@ Having built and evaluated the model, you will now filter the `ore.frame` using 
 
 2. Use the confusion matrix to get the model accuracy computed on the TEST data provided.
 
-	```r
-	<copy>
-	%r
+    ```r
+    <copy>
+    %r
 
-	ACCURACY <- C_MATRIX/sum(C_MATRIX)
-	round(sum(diag(ACCURACY)),3)
-	</copy>
-	```
-	![Model accuracy using the confusion matrix.](images/confusion-matrix-accuracy.png)
+    ACCURACY <- C_MATRIX/sum(C_MATRIX)
+    round(sum(diag(ACCURACY)),3)
+    </copy>
+    ```
+    ![Model accuracy using the confusion matrix.](images/confusion-matrix-accuracy.png)
 
-	You obtain an accuracy of 0.834 or approximately 83.4% of the result are correctly predicted.
+    You obtain an accuracy of 0.834 or approximately 83.4% of the result are correctly predicted.
 
 ## Task 9: Using the SQL Interface to Score Data and Display Prediction Details
 
@@ -528,35 +527,35 @@ You can score data and make similar predictions using the SQL interface. The tes
 
    The query includes information about the predictors that have the greatest influence on the prediction. For more information on XMLTable see [XMLTable](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/XMLTABLE.html#GUID-C4A32C58-33E5-4CF1-A1FE-039550D3ECFA).
 
-	```sql
-	<copy>
-	%sql
+    ```sql
+    <copy>
+    %sql
 
-	SELECT CUST_ID,
-			round(PREDICTION_AFFINITY_CARD,3) PRED_AFFINITY_CARD,
-			RTRIM(TRIM(SUBSTR(OUTPRED."Attribute1",17,100)),
-			      'rank="1"/>') FIRST_ATTRIBUTE,
-			RTRIM(TRIM(SUBSTR(OUTPRED."Attribute2",17,100)),
-			      'rank="2"/>') SECOND_ATTRIBUTE,
-			RTRIM(TRIM(SUBSTR(OUTPRED."Attribute3",17,100)),
-			      'rank="3"/>') THIRD_ATTRIBUTE
-	FROM (SELECT CUST_ID,
-				 PREDICTION(DT_CLAS_MODEL USING *) PREDICTION_AFFINITY_CARD,
-				 PREDICTION_DETAILS(DT_CLAS_MODEL USING *) PD
-		  FROM DT_TEST_TABLE
-		  ORDER BY CUST_ID) OUT,
-		  XMLTABLE('/Details'
-					PASSING OUT.PD
-					COLUMNS
-					"Attribute1" XMLType PATH 'Attribute[1]',
-					"Attribute2" XMLType PATH 'Attribute[2]',
-					"Attribute3" XMLType PATH 'Attribute[3]') OUTPRED
-	</copy>
-	```
+    SELECT CUST_ID,
+            round(PREDICTION_AFFINITY_CARD,3) PRED_AFFINITY_CARD,
+            RTRIM(TRIM(SUBSTR(OUTPRED."Attribute1",17,100)),
+                  'rank="1"/>') FIRST_ATTRIBUTE,
+            RTRIM(TRIM(SUBSTR(OUTPRED."Attribute2",17,100)),
+                  'rank="2"/>') SECOND_ATTRIBUTE,
+            RTRIM(TRIM(SUBSTR(OUTPRED."Attribute3",17,100)),
+                  'rank="3"/>') THIRD_ATTRIBUTE
+    FROM (SELECT CUST_ID,
+                 PREDICTION(DT_CLAS_MODEL USING *) PREDICTION_AFFINITY_CARD,
+                 PREDICTION_DETAILS(DT_CLAS_MODEL USING *) PD
+          FROM DT_TEST_TABLE
+          ORDER BY CUST_ID) OUT,
+          XMLTABLE('/Details'
+                    PASSING OUT.PD
+                    COLUMNS
+                    "Attribute1" XMLType PATH 'Attribute[1]',
+                    "Attribute2" XMLType PATH 'Attribute[2]',
+                    "Attribute3" XMLType PATH 'Attribute[3]') OUTPRED
+    </copy>
+    ```
 
-	The output is:
+    The output is:
 
-	![The figure displays the score and display of the prediction details](images/sql-prediction-details.png)
+    ![The figure displays the score and display of the prediction details](images/sql-prediction-details.png)
 
 ## Task 10: Saving and Loading R Objects in a Datastore Instance
 
@@ -585,92 +584,91 @@ OML4R provides functions for managing the objects in the datastore, such as `ore
 
     - Run the script below to save the `dt_mod` model proxy object created above to the `ds_rmodel` datastore. When the grantable boolean argument is set to TRUE (grantable=TRUE), other users can be granted the read privilege on the object. Argument grantable is ignored when used with argument overwrite or append.
 
-    	> **_NOTE:_**  Multiple objects can be stored in the same named datastore simply by providing them as leading arguments to `ore.save()` function.
+    >**NOTE:**  Multiple objects can be stored in the same named datastore simply by providing them as leading arguments to `ore.save()` function.
 
-    	```r
-    	<copy>
-    	%r
+    ```r
+    <copy>
+    %r
 
-    	ore.save(dt_mod,
-    	         name = 'ds_rmodel',
-    			 description = 'r model',  
-    			 grantable= TRUE)
-    	</copy>
-    	```
+    ore.save(dt_mod,
+                 name = 'ds_rmodel',
+                 description = 'r model',  
+                 grantable= TRUE)
+    </copy>
+    ```
 
     - The `ore.datastore()` function returns a list of existing datastores that are available to you. Run the script below to get the list.
 
-    	```r
-    	<copy>
-    	%r
+    ```r
+    <copy>
+    %r
 
-    	z.show(ore.datastore())
-    	</copy>
-    	```
+    z.show(ore.datastore())
+    </copy>
+    ```
 
-    	The output is:
+    The output is:
 
-    	![The figure shows the existing datastores.](images/existing-datastore.png)
+    ![The figure shows the existing datastores.](images/existing-datastore.png)
 
-    	The output also includes the size in bytes consumed, the date, and the descriptive text provided by the user when loading the R objects into the datastore.
+    The output also includes the size in bytes consumed, the date, and the descriptive text provided by the user when loading the R objects into the datastore.
 
     - The `ore.datastoreSummary()` function returns information about the R objects saved within a datastore in the user schema in the connected database. The function returns a data.frame with columns that correspond to object name, object class, object size, and either the length of the object, if it is a vector, or the number of rows and columns, if it is a data.frame object. It takes one required argument, the name of a datastore, and has an optional argument, the owner of the datastore.
 
-    	```r
-    	<copy>
-    	%r
+    ```r
+    <copy>
+    %r
 
-    	z.show(ore.datastoreSummary("ds_rdata"))
-    	</copy>
-    	```
+    z.show(ore.datastoreSummary("ds_rdata"))
+    </copy>
+    ```
 
-    	The output is:
-    	![The figure shows the summary of R objects saved within a datastore.](images/datastore-summary.png)
+    The output is:
+    ![The figure shows the summary of R objects saved within a datastore.](images/datastore-summary.png)
 
 2. In this step, you will use the `ore.load` function for loading one or more R objects from the datastore to the current workspace.
 
-  - Run the following script to load all the R objects of our datastore into the global environment :
+    - Run the following script to load all the R objects of our datastore into the global environment :
+    ```r
+    <copy>
+    %r
 
-	```r
-	<copy>
-	%r
+    z.show(ore.load(name="ds_rdata"))
+    </copy>
+    ```
 
-	z.show(ore.load(name="ds_rdata"))
-	</copy>
-	```
+    The output is:
 
-	The output is:
+    ![The figure shows all the R objects of the datastore.](images/load-datastore.png)
 
-	![The figure shows all the R objects of the datastore.](images/load-datastore.png)
+    - Run the following script to load a specific named R object, `IRIS_TMP` from the datastore to the current workspace. Also, confirm if the R object IRIS_TMP is loaded or not in the current workspace.
 
-  	- Run the following script to load a specific named R object, `IRIS_TMP` from the datastore to the current workspace. Also, confirm if the R object IRIS_TMP is loaded or not in the current workspace.
+    ```r
+    <copy>
+    %r
 
-		```r
-		<copy>
-		%r
+        ore.load(name="ds_rdata", list=c("IRIS_TMP"))
+        'IRIS_TMP' %in% ls()
+    </copy>
+    ```
 
-		ore.load(name="ds_rdata", list=c("IRIS_TMP"))
-		'IRIS_TMP' %in% ls()
-		</copy>
-		```
+    The output is:
 
-		The output is:
+    ![The figure loads a specific R object IRIS\_TMP.](images/load-specific-datastore.png)
 
-		![The figure loads a specific R object IRIS\_TMP.](images/load-specific-datastore.png)
+    - Run the following script to load the named R object from the datastore to the current workspace.
 
-	- Run the following script to load the named R object from the datastore to the current workspace.
+    ```r
+    <copy>
+    %r
 
-		```r
-		<copy>
-		%r
+        ore.load(name="ds_rmodel")
+    </copy>
+    ```
 
-		ore.load(name="ds_rmodel")
-		</copy>
-		```
+    The output is:
 
-		The output is:
-		
-		![The figure loads the model from the datastore.](images/load-datamodel.png)
+![The figure loads the model from the datastore.](images/load-datamodel.png)
 
 To learn more about how to use datastores to store R objects click this [link](https://docs.oracle.com/en/database/oracle/machine-learning/oml4r/2.0.0/oreug/get-started-oracle-machine-learning-r1.html#GUID-A3773AC1-2C23-445C-91C1-6FBC745CCE94).
 
@@ -706,7 +704,7 @@ buildLM.1 <- function(dat,dsname){
 
   ore.save(regr,
            name=dsname,
-		   overwrite=TRUE)
+           overwrite=TRUE)
 
   return(as.data.frame(regr$coef))
 }
@@ -752,7 +750,7 @@ settings <- list(odms_partition_columns = 'HOUSEHOLD_SIZE',
 mod.svm   <- ore.odmSVM(AFFINITY_CARD~.,
                          data=INPUT,
                          type="classification",
-						 kernel.function="linear",
+                         kernel.function="linear",
                          odm.settings=settings)
 
 # Print model results

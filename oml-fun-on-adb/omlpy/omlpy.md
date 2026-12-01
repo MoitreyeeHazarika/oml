@@ -80,24 +80,24 @@ This step illustrates how you can access the OML4Py Classification DT notebook a
 
 8. Load the iris data into a single DataFrame. Use the `oml.push` function to load this Pandas DataFrame into the database, which creates a temporary table and returns a proxy object that you can use named IRIS_TMP.
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	from sklearn.datasets import load_iris
-	import pandas as pd
+    from sklearn.datasets import load_iris
+    import pandas as pd
 
-	iris = load_iris()
+    iris = load_iris()
 
-	x = pd.DataFrame(iris.data, columns = ['SEPAL_LENGTH','SEPAL_WIDTH', 'PETAL_LENGTH','PETAL_WIDTH'])
-	y = pd.DataFrame(list(map(lambda x: {0: 'setosa', 1: 'versicolor', 2:'virginica'}[x], iris.target)), columns = ['SPECIES'])
+    x = pd.DataFrame(iris.data, columns = ['SEPAL_LENGTH','SEPAL_WIDTH', 'PETAL_LENGTH','PETAL_WIDTH'])
+    y = pd.DataFrame(list(map(lambda x: {0: 'setosa', 1: 'versicolor', 2:'virginica'}[x], iris.target)), columns = ['SPECIES'])
 
-	iris_df = pd.concat([x, y], axis=1)
-	IRIS_TMP = oml.push(iris_df)
+    iris_df = pd.concat([x, y], axis=1)
+    IRIS_TMP = oml.push(iris_df)
 
-	z.show(IRIS_TMP.head())
-	</copy>
-	```
+    z.show(IRIS_TMP.head())
+    </copy>
+    ```
 
     You use the zeppelin-context z.show method to display Python objects and proxy object content. Here, you display the first few rows of IRIS_TMP using z.show.
 
@@ -107,21 +107,21 @@ This step illustrates how you can access the OML4Py Classification DT notebook a
 
 1. You can also create a persistent table using the `oml.create` function and specifying a table name (IRIS for example) as done below. The `oml.create` function creates a table in the database schema and returns an `oml.DataFrame` proxy object. This table is now accessible both within OML4Py and directly from SQL. To create the persistent table named `IRIS` and display its columns, shape and a subset of its contents, run the following script.
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	try:
-		oml.drop(table='IRIS')
-	except:
-		pass
-	IRIS = oml.create(iris_df, table = 'IRIS')
-	print(IRIS.columns)
+    try:
+        oml.drop(table='IRIS')
+    except:
+        pass
+    IRIS = oml.create(iris_df, table = 'IRIS')
+    print(IRIS.columns)
 
-	print("Shape:",IRIS.shape)
-	z.show(IRIS.head(10))
-	</copy>
-	```
+    print("Shape:",IRIS.shape)
+    z.show(IRIS.head(10))
+    </copy
+    ```
 
     The output is as follows:
     ![Columns,Shape and Top rows of IRIS.](images/description-iris.png)
@@ -130,15 +130,15 @@ This step illustrates how you can access the OML4Py Classification DT notebook a
 
 1. Use the `oml.sync` function to create a Python object as a proxy for a database table or view. The `oml.sync` function returns an `oml.DataFrame` object or a dictionary of `oml.DataFrame` objects. The `oml.DataFrame` object returned by `oml.sync` is a proxy for the database object.
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	DEMO = oml.sync(table = "SUPPLEMENTARY_DEMOGRAPHICS", schema = "SH")
-	z.show(DEMO.head())
-	</copy>
-	```
-	In this step, you are viewing a few rows from the SUPPLEMENTARY_DEMOGRAPHICS table using the overloaded `head()` function.
+    DEMO = oml.sync(table = "SUPPLEMENTARY_DEMOGRAPHICS", schema = "SH")
+    z.show(DEMO.head())
+    </copy>
+    ```
+    In this step, you are viewing a few rows from the SUPPLEMENTARY_DEMOGRAPHICS table using the overloaded `head()` function.
 
     ![Top rows of DEMO.](images/rows-demo.png)
 
@@ -187,13 +187,13 @@ In this example, use `shape`, `describe` and `crosstab` functions to explore and
 
 4. Use the `crosstab()` function to view the distribution of `HOUSEHOLD_SIZE` and `AFFINITY_CARD` with the following setting. Click on the **Settings**, then add the fields `HOUSEHOLD_SIZE` and `AFFINITY_CARDS` to the title **Group By**.
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	z.show(DEMO.crosstab(['HOUSEHOLD_SIZE', 'AFFINITY_CARD']))
-	</copy>
-	```
+    z.show(DEMO.crosstab(['HOUSEHOLD_SIZE', 'AFFINITY_CARD']))
+    </copy>
+    ```
 
     ![Crosstab of attributes HOUSEHOLD_SIZE and AFFINITY_CARD.](images/crosstab-householdsize-affinitycard.png)
 
@@ -236,17 +236,17 @@ In this step, you will create a new `oml.DataFrame` called `DEMO_DF` by selectin
 
     In this case the column `AFFINITY_CARD`, which indicates whether a person has accepted the offer (=1) or not (=0) in past marketing campaigns, is what we are trying to predict with the model for future campaigns, and it is used to further split the data.
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	TRAIN, TEST = DEMO_DF.split(ratio = (0.6,0.4))
-	TRAIN_X = TRAIN.drop('AFFINITY_CARD')
-	TRAIN_Y = TRAIN['AFFINITY_CARD']
-	TEST_X = TEST
-	TEST_Y = TEST['AFFINITY_CARD']
-	</copy>
-	```
+    TRAIN, TEST = DEMO_DF.split(ratio = (0.6,0.4))
+    TRAIN_X = TRAIN.drop('AFFINITY_CARD')
+    TRAIN_Y = TRAIN['AFFINITY_CARD']
+    TEST_X = TEST
+    TEST_Y = TEST['AFFINITY_CARD']
+    </copy>
+    ```
 
     Since we’ll be using automatic data preparation provided by the in-database algorithms, no further data preparation is required.
 
@@ -366,28 +366,28 @@ Use the `oml.dt` class to build a Decision Tree model. You can build a model wit
 
 2. To specify model settings and build a Decision Tree model, run the following script :
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	try:
-	    oml.drop(model = 'DT_CLAS_MODEL')
-	except:
-	    print("No such model")
+    try:
+        oml.drop(model = 'DT_CLAS_MODEL')
+    except:
+        print("No such model")
 
-	settings = {'TREE_IMPURITY_METRIC': 'TREE_IMPURITY_GINI',
-	            'TREE_TERM_MAX_DEPTH': '7',
-	            'TREE_TERM_MINPCT_NODE': '0.05',
-	            'TREE_TERM_MINPCT_SPLIT': '0.1',
-	            'TREE_TERM_MINREC_NODE': '10',
-	            'TREE_TERM_MINREC_SPLIT': '20',
-	            'CLAS_MAX_SUP_BINS': '32'}
+    settings = {'TREE_IMPURITY_METRIC': 'TREE_IMPURITY_GINI',
+                'TREE_TERM_MAX_DEPTH': '7',
+                'TREE_TERM_MINPCT_NODE': '0.05',
+                'TREE_TERM_MINPCT_SPLIT': '0.1',
+                'TREE_TERM_MINREC_NODE': '10',
+                'TREE_TERM_MINREC_SPLIT': '20',
+                'CLAS_MAX_SUP_BINS': '32'}
 
 
-	dt_mod = oml.dt(**settings)
-	dt_mod.fit(TRAIN_X, TRAIN_Y, case_id = 'CUST_ID', model_name = 'DT_CLAS_MODEL')
-	</copy>
-	```
+    dt_mod = oml.dt(**settings)
+    dt_mod.fit(TRAIN_X, TRAIN_Y, case_id = 'CUST_ID', model_name = 'DT_CLAS_MODEL')
+    </copy>
+    ```
 
     The following is the list of model settings that are applied in the example:
     * `TREE_IMPURITY_METRIC`: Specifies tree impurity metric for a Decision Tree model. Tree algorithms seek the best column/attribute and values for splitting data at each node. The best splitter and split value are those that result in the largest increase in target value homogeneity (purity) for the entities in the node. Purity in the decision trees algorithm can use either gini (`TREE_IMPURITY_GINI`) or entropy (`TREE_IMPURITY_ENTROPY`) as the purity metric. By default, the algorithm uses `TREE_IMPURITY_GINI`.
@@ -433,39 +433,39 @@ To evaluate your model you need to score the test data using the model and then 
     %python
 
     def evaluate_model(pred_data='', 
-    	settings_name={''}, 
-    	name='',
-    	target=''
-    	):
-    	"""Evaluate the models by passing an proxy oml.Dataframe containing Predictions
-    	and the target column,
-    	The Settings name (for the charts), 
-    	The name of the model used (for the charts),
-    	Supply the target column name for evaluation
-    	for computing the confusion matrix with the test dataset"""
-    	import oml
-    	import numpy as np
-    	import matplotlib.pyplot as plt
-    	from sklearn.metrics import auc
-    	from sklearn.metrics import roc_curve
+        settings_name={''}, 
+        name='',
+        target=''
+        ):
+        """Evaluate the models by passing an proxy oml.Dataframe containing Predictions
+        and the target column,
+        The Settings name (for the charts), 
+        The name of the model used (for the charts),
+        Supply the target column name for evaluation
+        for computing the confusion matrix with the test dataset"""
+        import oml
+        import numpy as np
+        import matplotlib.pyplot as plt
+        from sklearn.metrics import auc
+        from sklearn.metrics import roc_curve
 
-    	conf_matrix = pred_data.crosstab(target,'PREDICTION',pivot=True)
+        conf_matrix = pred_data.crosstab(target,'PREDICTION',pivot=True)
 
-    	# Extract Statistics from the Confusion Matrix
-    	cf_local = conf_matrix.pull()
-    	TN = int(cf_local[cf_local[target]==0]['count_(0)'])
-    	FN = int(cf_local[cf_local[target]==0]['count_(1)'])
-    	TP = int(cf_local[cf_local[target]==1]['count_(1)'])
-    	FP = int(cf_local[cf_local[target]==1]['count_(0)'])
-    	TPR = TP/(TP+FN)
-    	FPR = FP/(FP+TN)
-    	TNR = TN/(TN+FP)
-    	FNR = FN/(FN+TP)
-    	Precision = TP/(TP+FP)
-    	Accuracy = (TP+TN)/(TP+TN+FP+FN)
-    	NPV = TN/(FN+TN)
-    	DetectionRate = TN/(FN+TN)
-    	BalancedAccuracy = (TPR+TNR)/2
+        # Extract Statistics from the Confusion Matrix
+        cf_local = conf_matrix.pull()
+        TN = int(cf_local[cf_local[target]==0]['count_(0)'])
+        FN = int(cf_local[cf_local[target]==0]['count_(1)'])
+        TP = int(cf_local[cf_local[target]==1]['count_(1)'])
+        FP = int(cf_local[cf_local[target]==1]['count_(0)'])
+        TPR = TP/(TP+FN)
+        FPR = FP/(FP+TN)
+        TNR = TN/(TN+FP)
+        FNR = FN/(FN+TP)
+        Precision = TP/(TP+FP)
+        Accuracy = (TP+TN)/(TP+TN+FP+FN)
+        NPV = TN/(FN+TN)
+        DetectionRate = TN/(FN+TN)
+        BalancedAccuracy = (TPR+TNR)/2
 
     	# Estimated AUC via Triangle (not very precise) could be
     	# AUC = (1/2)*FPR*TPR + (1/2)*(1-FPR)*(1-TPR) + (1-FPR)*TPR
@@ -626,18 +626,18 @@ To evaluate your model you need to score the test data using the model and then 
 
 3. You can also call the `score()` function to get the model accuracy computed on the TEST data provided.
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	dt_mod.score(TEST_X, TEST_Y)
-	</copy>
+    dt_mod.score(TEST_X, TEST_Y)
+    </copy>
 
-	```
+    ```
 
-	```
-	The output is 0.824789
-	```
+    ```
+    The output is 0.824789
+    ```
 
 You obtain an accuracy of 0.824789 or approximately 82.5% of the result are correctly predicted.
 
@@ -660,14 +660,14 @@ Having built and evaluated the model, you will now filter scores computed above.
 
 2. Now use the model to make predictions again on the test data by using the predict function, but also specify to retrieve prediction details using the `topN_attrs` parameter. To do so run the below script.
 
-	```
-	<copy>
-	%python
+    ```
+    <copy>
+    %python
 
-	RES_DF = dt_mod.predict(TEST_X, supplemental_cols = TEST_X[['CUST_ID']], topN_attrs = True)
-	z.show(RES_DF)
-	</copy>
-	```
+    RES_DF = dt_mod.predict(TEST_X, supplemental_cols = TEST_X[['CUST_ID']], topN_attrs = True)
+    z.show(RES_DF)
+    </copy>
+    ```
 
     The `topN_attrs` returns the top **N** most influential attributes of the predicted value. For each attribute, three columns are provided: the attribute name, specific value, and corresponding weight of that attribute are provided. The output is similar to the following:
 
@@ -731,94 +731,94 @@ You can save the python objects you create in one python session and load them i
     ![Drop down-list of setting of a paragraph.](images/setting-paragraph.png)
 
 2. To save one or more python objects to a datastore, use the `oml.ds.save` function. Here the DataFrame object is stored to `ds_pydata` and python model object is stored to `ds_pymodel`.
-    - To save IRIS and res_df `oml.DataFrame` proxy object to the `ds_pydata` datastore, run the script below. Use the `oml.sync()` function to create a python object as a proxy for IRIS table (see Task 3). You can give some descriptive text using the description argument, which will appear when you get information on the datastore.
+    * To save IRIS and res_df `oml.DataFrame` proxy object to the `ds_pydata` datastore, run the script below. Use the `oml.sync()` function to create a python object as a proxy for IRIS table (see Task 3). You can give some descriptive text using the description argument, which will appear when you get information on the datastore.
 
-    	```
-    	<copy>
-    	%python
-   		IRIS = oml.sync(table='IRIS')
-   		oml.ds.save(objs={'iris':IRIS, 'res_df':RES_DF},name="ds_pydata", description = "python datasets", overwrite=True)
-   		</copy>
-   		```
+    ```
+    <copy>
+    %python
+    IRIS = oml.sync(table='IRIS')
+    oml.ds.save(objs={'iris':IRIS, 'res_df':RES_DF},name="ds_pydata", description = "python datasets", overwrite=True)
+    </copy>
+    ```
 
-   	- Run the below script to save the `dt_mod` model proxy object to the `ds_pymodel` datastore. When the **overwrite**  boolean argument is set to TRUE (overwrite=TRUE), an existing datastore is replaced with a new datastore with the same name when using the `oml.ds.save()` function.
+    * Run the below script to save the `dt_mod` model proxy object to the `ds_pymodel` datastore. When the **overwrite**  boolean argument is set to TRUE (overwrite=TRUE), an existing datastore is replaced with a new datastore with the same name when using the `oml.ds.save()` function.
 
-   		```
-   		<copy>
-   		%python
-   		oml.ds.save(objs={'dt_mod':dt_mod},name="ds_pymodel",description = "python model", grantable=True, overwrite=True)
-   		</copy>
-   		```
+    ```
+    <copy>
+    %python
+    oml.ds.save(objs={'dt_mod':dt_mod},name="ds_pymodel",description = "python model", grantable=True, overwrite=True)
+    </copy>
+    ```
 
-   	- The `oml.ds.dir` function returns a list of existing datastores that are available in the database to you. Run the script below to get the list.
+    * `oml.ds.dir` function returns a list of existing datastores that are available in the database to you. Run the script below to get the list.
 
-   		```
-   		<copy>
-   		%python
+    ```
+    <copy>
+    %python
 
-   		oml.ds.dir()
-   		</copy>
-   		```
+    oml.ds.dir()
+    </copy>
+    ```
 
-   		The output is similar to the following:
+    The output is similar to the following:
     ![List of all datastore available and their object_count, size, date and description.](images/datastore-list01.png)
     The output also includes the size in bytes consumed, the date, and the descriptive text provided by the user when loading the python objects into the datastore.
 
 3. In this step, you will use `oml.ds.load()` function for loading one or more python objects from the datastore to the global workspace or the user's workspace.
-	- Run the following script to load all the python objects of a datastore into global Workspace and sort them by their name.
+    * Run the following script to load all the python objects of a datastore into global Workspace and sort them by their name.
 
-		```
-		<copy>
-		%python
+    ```
+    <copy>
+    %python
 
-		sorted(oml.ds.load(name="ds_pydata"))
-		</copy>
-		```
+        sorted(oml.ds.load(name="ds_pydata"))
+    </copy>
+    ```
 
-		The output is similar to the following:
+    The output is similar to the following:
 
     ![Sorted list of python proxy objects in a datastore.](images/sorted-objects-datastore.png)
 
-	- Run the following script to load the named python object from the datastore into the global workspace.
+    * Run the following script to load the named python object from the datastore into the global workspace.
 
-		```
-		<copy>
-		%python
+    ```
+    <copy>
+    %python
 
-		oml.ds.load(name="ds_pymodel", objs=["dt_mod"])
-		</copy>
-		```
+    oml.ds.load(name="ds_pymodel", objs=["dt_mod"])
+    </copy>
+    ```
 
-		The output is similar to the following:
+    The output is similar to the following:
 
     ![list of python model proxy objects in a datastore.](images/model-object-datastore.png)
 
-	-	Run the following script to use the `dt_mod` model from the datastore to make predictions on the test data using the predict function.
+    * Run the following script to use the `dt_mod` model from the datastore to make predictions on the test data using the predict function.
 
-		```
-		<copy>
-		%python
+    ```
+    <copy>
+    %python
 
-		RES_DS= dt_mod.predict(TEST_X, supplemental_cols = TEST_X)
-		z.show(RES_DS)
-		</copy>
-		```
+    RES_DS= dt_mod.predict(TEST_X, supplemental_cols = TEST_X)
+    z.show(RES_DS)
+    </copy>
+    ```
 
-		The output is similar to the following:
+    The output is similar to the following:
 
     ![Rows of res_ds after prediction by loaded model.](images/rows-res-ds.png)
 
-	- Run the following script to load the named python object from the datastore into the user's workspace.
+    * Run the following script to load the named python object from the datastore into the user's workspace.
 
-		```
-		<copy>
-		%python
+    ```
+    <copy>
+    %python
 
-		oml.ds.load(name="ds_pymodel", objs=["dt_mod"], to_globals=False)
-		</copy>
-		```
+    oml.ds.load(name="ds_pymodel", objs=["dt_mod"], to_globals=False)
+    </copy>
+    ```
 
-		The output is similar to the following:
+    The output is similar to the following:
 
     ![Illustration of a dictionary object containing the models name and value.](images/loaded-dictionaryobject-datastore.png)
 
