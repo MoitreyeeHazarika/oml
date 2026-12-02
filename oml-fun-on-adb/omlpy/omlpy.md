@@ -18,10 +18,10 @@ In this lab, you will learn how to:
 * Create a persistent table using the `oml.create` function
 * Create a proxy object from a table
 * Explore the data
-*	Prepare the data
-*	Build your model
-*	Evaluate your model using standard classification metrics
-*	Score data for deployment
+* Prepare the data
+* Build your model
+* Evaluate your model using standard classification metrics
+* Score data for deployment
 * Save and load python objects in a datastore instance
 
 ### Prerequisites
