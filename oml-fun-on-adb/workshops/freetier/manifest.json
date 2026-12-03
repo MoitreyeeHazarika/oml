@@ -62,27 +62,32 @@
             "filename": "../../omlr/omlr.md"
         },
         {
-            "title": "Lab 7: Introduction to Oracle Machine Learning AutoML UI",
+            "title": "Lab 7: Introduction to Oracle Data Science Agent",
+            "type": "freetier",
+            "filename": "../../oml-dsa/oml-dsa.md"
+        },
+        {
+            "title": "Lab 8: Introduction to Oracle Machine Learning AutoML UI",
             "type": "freetier",
             "filename": "/common/building-blocks/blocks/oml/oml-automl/oml-automl.md"
         },
         {
-            "title": "Lab 8: Introduction to Oracle Machine Learning Monitoring",
+            "title": "Lab 9: Introduction to Oracle Machine Learning Monitoring",
             "type": "freetier",
             "filename": "/common/building-blocks/blocks/oml/oml-monitoring/oml-monitoring.md"
         },
         {
-            "title": "Lab 9: Introduction to Oracle Machine Learning Services",
+            "title": "Lab 10: Introduction to Oracle Machine Learning Services",
             "type": "freetier",
             "filename": "../../omlserv/omlserv.md"
         },
         {
-            "title": "Lab 10: Introduction to the Conda Environments in Oracle Machine Learning Notebook",
+            "title": "Lab 11: Introduction to the Conda Environments in Oracle Machine Learning Notebook",
             "type": "freetier",
             "filename": "/common/building-blocks/blocks/oml/oml-conda/oml-conda.md"
         },
         {
-            "title": "Lab 11: Introduction to Oracle Machine Learning Workflow",
+            "title": "Lab 12: Introduction to Oracle Machine Learning Workflow",
             "type": "freetier",
             "filename": "../../oml-workflow/oml-workflow.md"
         },
