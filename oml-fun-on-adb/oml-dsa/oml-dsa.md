@@ -20,10 +20,12 @@ Data Science Agent helps you explore data, create views, build and deploy machin
 
 In this lab, you will learn how to:
 
-* Access and use the Oracle Machine Learning Data Science Agent
+* Access and use the Oracle Data Science Agent
 * Create a Data Science Conversation
-* Use the Data Science Agent chat interface
 * Add objects to your conversation
+* Manage Settings 
+* Use the Data Science Agent chat interface
+
 
 
 ### Prerequisites
@@ -50,7 +52,7 @@ This lab assumes you have:
 
 [](include:oml-dsa-add-objects.md)
 
-## Task 5: Manage AI Profile and Service Level of Data Science Conversation
+## Task 5: Manage Data Science Conversation Settings
 
 [](include:oml-dsa-manage-profile-settings.md)
 
@@ -59,6 +61,7 @@ This lab assumes you have:
 [](include:oml-dsa-start-chat.md)
 
 ## Task 7: Explore Data Science Agent
+
 * [Get Started with Oracle Data Science Agent](https://livelabs.oracle.com/ords/dbpm/r/livelabs/view-workshop?wid=4468)
 * [Recommended Models](https://docs.oracle.com/en/database/oracle/machine-learning/data-science-agent/dsaug/dsa-create-ai-credential-and-profile.html#GUID-FD8053A2-5988-43B9-B024-19EEBA5CD9D4)
 * [Create AI Credential and AI Profile](https://docs.oracle.com/en/database/oracle/machine-learning/data-science-agent/dsaug/dsa-create-ai-credential-and-profile.html#GUID-BEF5D9CD-2CDB-468B-A9D6-76A20D3310E1)
