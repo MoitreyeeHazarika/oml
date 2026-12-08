@@ -31,9 +31,41 @@ This lab assumes you have:
 - OML developer role (OML_DEVELOPER)
 - Access to Oracle Machine Learning USER account
 
+## Task 1: Access Oracle Data Science Agent
+
+[](include:oml-dsa-access.md)
+
+## Task 2: Review the recommended models for use with Data Science Agent
+
+[](include:oml-dsa-recommended-models.md)
+
+## Task 3: Create a Data Science Agent Conversation
+
+[](include:oml-dsa-create-conversation.md)
+
+## Task 4: Add Objects to your Conversation
+
+[](include:oml-dsa-add-objects.md)
+
+## Task 5: Manage Data Science Conversation Settings
+
+[](include:oml-dsa-manage-profile-settings)
+
+## Task 6: Start Chatting with Data Science Agent
+
+[](include:oml-dsa-start-chat.md)
+
+## Task 7: Explore Data Science Agent
+
+- Get Started with Oracle Data Science Agent
+- Create AI Credential and AI Profile
+- Issue Prompts to Data Science Agent
+
+
 ## Learn More
-Data Science Agent
-Oracle Machine Learning UI
+
+- Data Science Agent
+- Oracle Machine Learning UI
 
 ## Acknowledgements
 **Author:** Moitreyee Hazarika, Consulting User Assistance Developer, Database User Assistance Development
