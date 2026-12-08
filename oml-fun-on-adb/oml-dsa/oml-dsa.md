@@ -26,8 +26,6 @@ In this lab, you will learn how to:
 * Manage Settings 
 * Use the Data Science Agent chat interface
 
-
-
 ### Prerequisites
 
 This lab assumes you have:
