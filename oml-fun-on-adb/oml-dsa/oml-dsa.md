@@ -57,15 +57,15 @@ This lab assumes you have:
 
 ## Task 7: Explore Data Science Agent
 
-- Get Started with Oracle Data Science Agent
-- Create AI Credential and AI Profile
-- Issue Prompts to Data Science Agent
+- [Get Started with Oracle Data Science Agent](https://livelabs.oracle.com/ords/dbpm/r/livelabs/view-workshop?wid=4468)
+- [Create AI Credential and AI Profile](https://docs.oracle.com/en/database/oracle/machine-learning/data-science-agent/dsaug/dsa-create-ai-credential-and-profile.html#GUID-BEF5D9CD-2CDB-468B-A9D6-76A20D3310E1)
+- [Issue Prompts to Data Science Agent](https://docs.oracle.com/en/database/oracle/machine-learning/data-science-agent/dsaug/dsa-example-model-deploy.html#GUID-BEF5D9CD-2CDB-468B-A9D6-76A20D3310E1)
 
 
 ## Learn More
 
-- Data Science Agent
-- Oracle Machine Learning UI
+- [Data Science Agent](https://docs.oracle.com/en/database/oracle/machine-learning/data-science-agent/index.html)
+- [Oracle Machine Learning UI](https://docs.oracle.com/en/database/oracle/machine-learning/oml-notebooks/)
 
 ## Acknowledgements
 **Author:** Moitreyee Hazarika, Consulting User Assistance Developer, Database User Assistance Development
